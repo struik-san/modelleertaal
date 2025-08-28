@@ -155,6 +155,13 @@ Do not edit below this line: Change config.js above!
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
         }
 
+        #AIAntwoord {
+            padding: 1em;
+            margin: .5em auto;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+        }
+      
+
         #graph {
             width: 450px;
             height: 300px;
@@ -177,29 +184,56 @@ Do not edit below this line: Change config.js above!
 
 
 <body>
-    <div id="werkBlad">
+    <div id="werkBlad" style="background-color: lightgrey;">
         <!-- CSS zorg voor met werkvlak met schaduw -->
-        <h2><a id="title" href="https://github.com/tomkooij/modelleertaal">Modelleertaal</a></h2>
-        <p>
-            <div>
-                Kies model:
-                <select id="model_keuze">
-                    <option value="0">models.js niet geladen!</option>
-                </select>
-                of:
-                <input id="enable_open_file_dialog" type="button" value="Bestanden...">
-                <p>
-                <span id="open_file_dialog">
-                    Bestanden van/naar computer:
-                    <input id="fileinput" type="file" style="width:0px">
-                    <button id="stupid_hack" onclick="fileinput.click()">Open bestand</button>
-                    <input id="download_xml" type="button" value="Sla op (download) als:">
-                    <input type="text" id="xml_filename" value="model.xml" size=15><br>
-                </span>
-            </div>
+        <table class="app" bgcolor=#FEF9C2>    
+            <tr style="width: 99%;"> 
+                <td valign="top">
+                    <h2><a id="title" href="https://github.com/tomkooij/modelleertaal">Modelleertaal met hulpje</a></h2>
+                    <p>
+                    Powered by <a href="https://www.struiklab.nl/modelleertaal">StruikLab</a> & <a href="https://www.github.com/tomkooij/modelleertaal">TomKooij</a>.
+                    <div>
+                        Kies model:
+                        <select id="model_keuze">
+                            <option value="0">models.js niet geladen!</option>
+                        </select>
+                        of:
+                        <input id="enable_open_file_dialog" type="button" value="Bestanden...">
+                        <p>
+                        <span id="open_file_dialog">
+                            Bestanden:
+                            <input id="fileinput" type="file" style="width:0px">
+                            <button id="stupid_hack" onclick="fileinput.click()">Open bestand</button>
+                            <input id="download_xml" type="button" value="Sla op (download) als:">
+                            <input type="text" id="xml_filename" value="model.xml" size=15><br>
+                        </span>
+                        <br>
+                        <span  id="AI_hulpje_dialog" style="background-color: lightblue;">
+                            Stel hier je vraag over het model<br>
+                            <input style="background-color: lightblue;" type="text" id="AI_vraag" value="" size=62><br>
+                        </span>                        
+                    </div>
+                </td>
+                <td bgcolor="lightblue" style="width: 99%;">
+                    <div id="AIAntwoord">
+                        <textarea id="AIresponse" rows=15 style="width: 99%;" spellcheck="false">Hallo, je kunt op de volgende manieren hulp krijgen bij het modelleren:
+1. Volledige uitleg: Gebruik de knop Uitleg bij Modelregels of Startwaarden
+2. Specifieke modelregel of startwaarde: Vul een specifiek regelnummer in en druk op enter
+3. Stel een vraag in het tekstvak links om elke andere vraag te stellen.
+
+Het kan een paar seconden duren voordat het antwoord in deze textbox verschijnt.
+Succes!
+
+Hou er rekening mee dat dit een experimentele functie is en dat de antwoorden niet altijd correct zijn!
+
+                        </textarea>       
+                    </div>
+                </td>            
+            </tr>
+        </table>
     </div>
-    <div id="werkBlad">
-        <div>
+    <div id="werkBlad" style="background-color: lightgrey;">
+        <div  style="background-color:#ECFCCA;">
             <input id="run" type="button" value="RUN!">
             Aantal iteraties = <input type="text" id="NBox" value="1000" size=5>.
             <span id="continue_dialog">
@@ -214,11 +248,23 @@ Do not edit below this line: Change config.js above!
             <div>
                 <table class="app">
                     <tr>
-                        <td>
+                        <td bgcolor="#FFEDD4">
                             Status: <span id="status_bar"></span>
                         </td>
-                        <td>Modelregels:</td>
-                        <td>Startwaarden:</td>
+                        <td bgcolor="lightblue">Modelregels:
+                            <span id="AIuitleg_dialog">
+                                <input id="AIuitleg" type="button" value="Uitleg">
+                                regelnr: 
+                                <input type="text" id="ModelRegelNr" value="" size=2 style="background-color: lightblue;"><br>
+                            </span>
+                         </td>   
+                        <td bgcolor="lightblue">Startwaarden:
+                            <span id="StartwaardenUitleg_dialog">
+                                <input id="StartwaardenUitleg" type="button" value="Uitleg">
+                                regel: 
+                                <input type="text" id="StartwaardenRegelNr" value="" size=2 style="background-color: lightblue;"><br>
+                            </span>
+                         </td>   
                     </tr>
                     <tr>
 
@@ -255,18 +301,18 @@ Do not edit below this line: Change config.js above!
                         <td style="vertical-align:top" width=300px><textarea id="modelregels" rows=15 cols=30>//Modelregels:</textarea>
                             <p><div id="clickdata"></div>
                         </td>
-                        <td style="vertical-align:top" width=200px align="top"><textarea id="startwaarden" rows=15 cols=20>//Startwaarden:</textarea></td>
+                        <td style="vertical-align:top" width=260px align="top"><textarea id="startwaarden" rows=15 cols=22>//Startwaarden:</textarea></td>
                     </tr>
                 </table>
             </div>
         </div>
     </div>
 
-    <div id="werkBlad">
-        <div id="datatable">Hier komt een tabel...</div>
+    <div id="werkBlad" style="background-color: lightgrey;">
+        <div id="datatable"style="background-color:#FFEDD4;">Hier komt een tabel...</div>
     </div>
 
-    <div id="werkBlad">
+    <div id="werkBlad" style="background-color: lightgrey;">
         <div id="hack_toggle">Klik voor meer opties...</div>
         <div id="hacks">
             <input id="set_max_rows" type="button" value="Reduceer aantal punten in plot tot maximaal: ">
@@ -319,6 +365,10 @@ Do not edit below this line: Change config.js above!
         $(document).ready(function() {
             console.log("Start!");
 
+                $.getScript("modelleer-AI.js", function() {
+                console.log("modelleer-AI.js loaded");
+            });
+
             // customize titel
             if (m.version) {
               if (m.version.includes("dev")) {
@@ -331,7 +381,7 @@ Do not edit below this line: Change config.js above!
             // Laadt het profiel (defintie in script bovenaan deze pagina)
             activeer_profiel(profiellen[actieve_profiel]);
 
-            $("#hacks").hide();
+            $("#hacks").show();   // start met hacks zichtbaar !!!!
             $("#hack_toggle").css({
                 'cursor': 'pointer'
             }).click(function() {

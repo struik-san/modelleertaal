@@ -34,6 +34,9 @@ function ModelleertaalApp(params) {
     console.log('rel_url:' , rel_url);
   }
 
+  this.chatID = Math.floor(Math.random() * 100000); // random chatID so messages do not get mixed up
+  console.log("ChatID: ", this.chatID);
+
   this.CodeMirror = params.CodeMirror || true;
   this.CodeMirrorActive = false;
 

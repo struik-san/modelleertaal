@@ -5,11 +5,11 @@
 var config_js_loaded = true;
 
 
-var N_default = 500;		// default waarde voor N (aantal iteraties)
+var N_default = 1500;		// default waarde voor N (aantal iteraties)
 var base_url = 'https://www.tomkooij.nl/modelleertaal';
 
 // titelbalk bovenaan
-var title = 'Modelleertaal';
+var title = 'Modelleertaal met hulpje';
 var title_link = 'https://www.github.com/tomkooij/modelleertaal';
 
 // definitie van het "profiel", welke knoppen staan aan enz.
