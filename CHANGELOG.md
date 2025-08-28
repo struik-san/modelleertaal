@@ -1,5 +1,20 @@
 # Changelog
 
+## [6.0.0]
+28 aug 2025
+- Forked Tom Kooij modelleertaal into branch AIhelp
+- The AI help is simply a request containing the modelleerregels and startwaarden, which may include a specific free explanation request or specific modelregel or startwaarde to be explained.
+- The request will go to an n8n platform, which will modify and enrich the call to make it ready for a configured AI chatbot.
+- The response is put into new dialog (top) on the mainscreen.
+Explanation how to use AI (Dutch)
+AIhelp: je kunt op de volgende manieren hulp krijgen bij het modelleren:
+1. Volledige uitleg: Gebruik de knop Uitleg bij Modelregels of Startwaarden
+2. Specifieke modelregel of startwaarde: Vul een specifiek regelnummer in en druk op enter
+3. Stel een vraag in het tekstvak links om elke andere vraag te stellen.
+Hou er rekening mee dat dit een experimentele functie is en dat de antwoorden niet altijd correct zijn!
+- Added modelleer-AI.js which contains most of the changes to call AI help for the model
+- Added some color (hopefully you don't think they make it more ugly....)
+
 ## [5.5 dev]
  - 
 
