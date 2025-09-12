@@ -1,5 +1,12 @@
 # Changelog
 
+
+## [6.0.1]
+12 sep 2025
+- Added Buy me a coffee
+- Improved GUI experience: new text is always at top
+
+
 ## [6.0.0]
 28 aug 2025
 - Forked Tom Kooij modelleertaal into branch AIhelp

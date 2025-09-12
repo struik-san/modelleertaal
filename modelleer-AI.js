@@ -1,19 +1,18 @@
 function AddAIAntwoord(vraagaanAI, inputtext) {     // Add text to AI textarea
         // Get the current content of the textarea
         var currentContent = $("#AIresponse").val();
-        
-        // Check if the textarea is empty
-        if (currentContent.length > 0) {
-            // Marking new text input with asterisks and two new lines
-            var newContent = currentContent + "\n**************************\n" + "-----> " + vraagaanAI + "\n" + inputtext;
-        } else {
-            // Just put the AIoutput there
-            var newContent = "-----> " + vraagaanAI + "\n" + inputtext;
-        }
+
+        // Create the header line
+        var headerLine = "**********" + " UITLEG OVER " + vraagaanAI + " ***********\n";
+
+        // Combine the header line, new input text, and the current content
+        var newContent = headerLine + inputtext + "\n\n" + currentContent;
+
         // Set the new content of the textarea
-        newContent = newContent + "\n";  // add a new line at the end
         $("#AIresponse").val(newContent);
-        $("#AIresponse").scrollTop($("#AIresponse")[0].scrollHeight); // Scroll to bottom
+
+        // Scroll to the top of the textarea
+        $("#AIresponse").scrollTop(0);
 
     }
 
@@ -32,8 +31,8 @@ function RequestAIuitleg(uitleg) {
     $("#AIresponse").val($("#AIresponse").val() + geduldString);
     $("#AIresponse").scrollTop($("#AIresponse")[0].scrollHeight); // Scroll to bottom
 
-   
-    fetch("https://n8n.saarensuus.nl/webhook/e8f5ceca-ae6c-42d0-9e14-2477602352e1", {
+    //test fetch("https://n8n.saarensuus.nl/webhook-test/e8f5ceca-ae6c-42d0-9e14-2477602352e1", {
+        fetch("https://n8n.saarensuus.nl/webhook/e8f5ceca-ae6c-42d0-9e14-2477602352e1", {
         method: "POST",
         headers: { "Content-type": "application/json; charset=UTF-8" },
         body: JSON.stringify({ chatID: chatID, title: "Request uitleg", 
@@ -48,9 +47,13 @@ function RequestAIuitleg(uitleg) {
     })
     .then(data => {
         console.log("Successfully sent AI uitleg request:", data);
+        // Remove all occurrences of "Even geduld!!!"
         let currentContent = $("#AIresponse").val();
-        let newContent = currentContent.replace(geduldString, ""); // Remove "Even geduld!!!"
-        AddAIAntwoord(uitleg, data.AIoutput)        
+        let newContent = currentContent.replace(new RegExp(geduldString, "g"), ""); // Use a global regex to remove all occurrences
+
+        // Update the textarea and add the actual AI output
+        $("#AIresponse").val(newContent);
+    AddAIAntwoord(uitleg, data.AIoutput);
     })
     .catch(error => {
         console.error("Error:", error);
@@ -59,15 +62,58 @@ function RequestAIuitleg(uitleg) {
 
 }
 
-$("#AIuitleg").click(function() {
+$("#ModelregelsUitleg").click(function() {   // uitleg over modelregels
     
-    RequestAIuitleg( "modelregels" );   // nadruk op uitleg van de modelregels
-    
+    if ($("#ModelRegelNr").val().length > 0) { // if a specific modelregel number is given
+       var regelnummer = $("#ModelRegelNr").val(); // Get the current content of the input
+        console.log("Model regelnummer:", regelnummer);
+
+// Check if regelnummer is a numeric value between 1 and the number of lines in modelregels
+        if (!isNaN(regelnummer) && Number.isInteger(Number(regelnummer))) {
+            var regelnummerInt = parseInt(regelnummer);
+            var modelRegels = m.modelregels_editor.getValue();
+            var modelRegelLines = modelRegels.split("\n");
+            var numLines = modelRegelLines.length;
+
+            if (regelnummerInt >= 1 && regelnummerInt <= numLines) {
+                RequestAIuitleg( "modelregel " + modelRegelLines[regelnummerInt-1] );  // Send the regelnummer to the AI for explanation
+                $("#ModelRegelNr").val(''); // Clear the input field after sending the regelnummer
+            } else {
+                console.log("Regelnummer out of range. Must be between 1 and " + numLines);
+            }
+        } else {
+            console.log("Regelnummer is not a valid integer.");
+        }
+    } else {
+        RequestAIuitleg( "alle modelregels" );   // nadruk op uitleg van alle modelregels
+    }
 });
 
-$("#StartwaardenUitleg").click(function() {
-    
-    RequestAIuitleg( "startwaarden" ); // nadruk op uitleg van de startwaarden
+$("#StartwaardenUitleg").click(function() {  // uitleg over startwaarden
+
+    if ($("#StartwaardenRegelNr").val().length > 0) { // if a specific modelregel number is given
+       var regelnummer = $("#StartwaardenRegelNr").val(); // Get the current content of the input
+        console.log("Model startwaarde:", regelnummer);
+
+// Check if regelnummer is a numeric value between 1 and the number of lines in startwaarden
+        if (!isNaN(regelnummer) && Number.isInteger(Number(regelnummer))) {
+            var regelnummerInt = parseInt(regelnummer);
+            var startWaarden = m.startwaarden_editor.getValue();
+            var startWaardenLines = startWaarden.split("\n");
+            var numLines = startWaardenLines.length;
+
+            if (regelnummerInt >= 1 && regelnummerInt <= numLines) {
+                RequestAIuitleg( "modelregel " + startWaardenLines[regelnummerInt-1] );  // Send the regelnummer to the AI for explanation
+                $("#StartwaardenRegelNr").val(''); // Clear the input field after sending the regelnummer
+            } else {
+                console.log("Regelnummer out of range. Must be between 1 and " + numLines);
+            }
+        } else {
+            console.log("Regelnummer is not a valid integer.");
+        }
+    } else {
+        RequestAIuitleg( "alle startwaarden" ); // nadruk op uitleg van alle startwaarden
+    }    
     
 });
 

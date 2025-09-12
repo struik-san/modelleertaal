@@ -176,6 +176,27 @@ Do not edit below this line: Change config.js above!
             padding-left: 7px;
             line-height: 1.25;
         }
+        .bmc-btn {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 4px;
+        font-size: 20px !important;   /* smaller text */
+        height: 32px !important;      /* smaller button height */
+        padding: 2px 6px !important;  /* tighter padding */
+        margin-left: 10px; /* space before the cup */
+        }
+
+        .bmc-btn svg {
+        width: 25px !important;  /* smaller coffee cup */
+        height: 25px !important;
+
+        }
+
+        .bmc-btn-text {
+        line-height: 1;
+        vertical-align: middle;
+        }
     </style>
     <script src="scripts/jquery-3.2.1.min.js"></script>
     <script src="scripts/jquery.flot.js"></script>
@@ -208,10 +229,11 @@ Do not edit below this line: Change config.js above!
                             <input type="text" id="xml_filename" value="model.xml" size=15><br>
                         </span>
                         <br>
-                        <span  id="AI_hulpje_dialog" style="background-color: lightblue;">
-                            Stel hier je vraag over het model<br>
-                            <input style="background-color: lightblue;" type="text" id="AI_vraag" value="" size=62><br>
-                        </span>                        
+                        <span  id="AI_hulpje_dialog" >
+                            Stel hier je vraag over het model. Of druk op de knop Uitleg.<br>
+                            <input type="text" id="AI_vraag" value="" size=62><br>
+                        </span>          
+                        <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="struiklab" data-color="#fef9c2" data-emoji="☕"  data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#FFDD00" ></script>
                     </div>
                 </td>
                 <td bgcolor="lightblue" style="width: 99%;">
@@ -252,17 +274,17 @@ Hou er rekening mee dat dit een experimentele functie is en dat de antwoorden ni
                             Status: <span id="status_bar"></span>
                         </td>
                         <td bgcolor="lightblue">Modelregels:
-                            <span id="AIuitleg_dialog">
-                                <input id="AIuitleg" type="button" value="Uitleg">
+                            <span id="ModelregelsUitleg_dialog">
+                                <input id="ModelregelsUitleg" type="button" value="Uitleg">
                                 regelnr: 
-                                <input type="text" id="ModelRegelNr" value="" size=2 style="background-color: lightblue;"><br>
+                                <input type="text" id="ModelRegelNr" value="" size=2 ><br>
                             </span>
                          </td>   
                         <td bgcolor="lightblue">Startwaarden:
                             <span id="StartwaardenUitleg_dialog">
                                 <input id="StartwaardenUitleg" type="button" value="Uitleg">
                                 regel: 
-                                <input type="text" id="StartwaardenRegelNr" value="" size=2 style="background-color: lightblue;"><br>
+                                <input type="text" id="StartwaardenRegelNr" value="" size=2 ><br>
                             </span>
                          </td>   
                     </tr>
