@@ -347,9 +347,9 @@
         /* werkblad: model links, grafiek rechts */
         .workspace {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+            grid-template-columns: minmax(0, 1fr);
             grid-template-rows: auto;
-            grid-template-areas: "table graph";
+            grid-template-areas: "table";
             column-gap: 12px;
             align-items: start;
         }
@@ -376,7 +376,7 @@
             .workspace {
                 grid-template-columns: minmax(0, 1fr);
                 grid-template-rows: auto;
-                grid-template-areas: "graph" "table";
+                grid-template-areas: "table";
             }
         }
 
@@ -762,7 +762,7 @@
         .card.area_model h2.ai_kop { background: var(--kleur-ai); padding: 4px 8px; border-radius: 6px; color: var(--text); }
         .brand img.logo { height: 40px; vertical-align: middle; margin-right: 10px; }
         .powered { color: var(--muted); font-size: 0.8rem; }
-        .topbar.top_card { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 12px 20px; align-items: stretch; }
+        .topbar.top_card { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 12px 20px; align-items: start; }
         .top_left, .top_right { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
         .top_left .card { margin-top: 0; }
         .top_left .brand { display: block; }
@@ -773,13 +773,13 @@
         .runbar.compact #run { padding: 4px 16px; font-size: 1rem; min-height: 30px; }
         .runbar.compact input[type="text"], .runbar.compact button { min-height: 28px; padding: 2px 8px; }
         .runbar.compact #NBox, .runbar.compact #NBoxContinue { width: 4.5em; }
-        .ai_kolom { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
+        .ai_kolom { display: flex; flex-direction: column; gap: 10px; grid-column: 1 / -1; }
+        .top_right .card { margin-top: 0; }
         @media (max-width: 960px) { .topbar.top_card { grid-template-columns: minmax(0, 1fr); } }
         #AI_hulpje_dialog { display: block; }
         #AI_vraag { width: 100%; margin-top: 8px; }
-        #AIAntwoord { background: var(--kleur-ai); padding: 10px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.4); flex: 1; display: flex; min-height: 0; }
-        #AIresponse { width: 100%; font: inherit; flex: 1; min-height: 0; resize: none; }
-        @media (max-width: 960px) { #AIresponse { min-height: 220px; } }
+        #AIAntwoord { background: var(--kleur-ai); padding: 10px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
+        #AIresponse { width: 100%; font: inherit; resize: vertical; }
         .uitleg_regel { font-weight: normal; font-size: 0.85rem; white-space: nowrap; }
         .uitleg_regel input[type="text"] { width: 3em; min-height: 28px; padding: 2px 6px; }
         .uitleg_regel button { min-height: 28px; padding: 2px 10px; }
@@ -870,21 +870,44 @@
         </section>
     </div>
     <div class="top_right">
-            <div class="ai_kolom">
-                <div id="AI_hulpje_dialog">
-                    Stel hier je vraag over het model. Druk daarna op Enter.<br>
-                    <input type="text" id="AI_vraag" value="" aria-label="Vraag aan de AI-hulp">
-                </div>
-                <div id="AIAntwoord">
-                    <textarea id="AIresponse" rows="3" spellcheck="false" aria-label="Antwoord van de AI-hulp">Hallo, je kunt op de volgende manieren hulp krijgen bij het modelleren:
+        <section class="card results area_graph" aria-label="Grafiek">
+        <div id="graph" class="graph"></div>
+        <div id="graph_note"></div>
+        <div id="graph_tabs" aria-label="Automatische grafieken"></div>
+        <div class="plot_dialog">
+            <div class="axis" id="select_graph">
+                <label for="y_var">verticaal:</label>
+                <select id="y_var">
+                    <option value="">auto</option>
+                </select>
+                <div id="y_checks"></div>
+            </div>
+            <div class="axis">
+                <label for="x_var">horizontaal:</label>
+                <select id="x_var">
+                    <option value="">auto</option>
+                </select>
+            </div>
+            <label><input type="checkbox" id="multiplot"> meerdere grafieken in één figuur</label>
+            <label title="Uit: de verticale as wordt automatisch geschaald"><input type="checkbox" id="yaxis_zero" checked> verticale as vanaf 0</label>
+        </div>
+        <div id="clickdata"></div>
+    </section>
+    </div>
+    <div class="ai_kolom">
+        <div id="AI_hulpje_dialog">
+            Stel hier je vraag over het model. Druk daarna op Enter.<br>
+            <input type="text" id="AI_vraag" value="" aria-label="Vraag aan de AI-hulp">
+        </div>
+        <div id="AIAntwoord">
+            <textarea id="AIresponse" rows="8" spellcheck="false" aria-label="Antwoord van de AI-hulp">Hallo, je kunt op de volgende manieren hulp krijgen bij het modelleren:
 1. Uitleg over Modelregels of Startwaarden: Gebruik de knop Uitleg bij Modelregels of Startwaarden
 2. Specifieke modelregel of startwaarde: Vul een specifiek regelnummer in en druk op enter
 3. Stel een vraag in het tekstvak hierboven om elke andere vraag te stellen.
 
 Het kan een paar seconden duren voordat het antwoord in deze textbox verschijnt.
 Succes!</textarea>
-                </div>
-            </div>
+        </div>
     </div>
     </header>
 
@@ -894,29 +917,6 @@ Succes!</textarea>
 
         <div class="workspace">
 
-            <section class="card results area_graph" aria-label="Grafiek">
-                <div id="graph" class="graph"></div>
-                <div id="graph_note"></div>
-                <div id="graph_tabs" aria-label="Automatische grafieken"></div>
-                <div class="plot_dialog">
-                    <div class="axis" id="select_graph">
-                        <label for="y_var">verticaal:</label>
-                        <select id="y_var">
-                            <option value="">auto</option>
-                        </select>
-                        <div id="y_checks"></div>
-                    </div>
-                    <div class="axis">
-                        <label for="x_var">horizontaal:</label>
-                        <select id="x_var">
-                            <option value="">auto</option>
-                        </select>
-                    </div>
-                    <label><input type="checkbox" id="multiplot"> meerdere grafieken in één figuur</label>
-                    <label title="Uit: de verticale as wordt automatisch geschaald"><input type="checkbox" id="yaxis_zero" checked> verticale as vanaf 0</label>
-                </div>
-                <div id="clickdata"></div>
-            </section>
 
             <section class="card results area_table" aria-label="Tabel">
                 <h2>Tabel</h2>
