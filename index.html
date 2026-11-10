@@ -762,7 +762,7 @@
         .card.area_model h2.ai_kop { background: var(--kleur-ai); padding: 4px 8px; border-radius: 6px; color: var(--text); }
         .brand img.logo { height: 40px; vertical-align: middle; margin-right: 10px; }
         .powered { color: var(--muted); font-size: 0.8rem; }
-        .topbar.top_card { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 12px 20px; align-items: start; }
+        .topbar.top_card { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 12px 20px; align-items: stretch; }
         .top_left, .top_right { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
         .top_left .card { margin-top: 0; }
         .top_left .brand { display: block; }
@@ -773,12 +773,13 @@
         .runbar.compact #run { padding: 4px 16px; font-size: 1rem; min-height: 30px; }
         .runbar.compact input[type="text"], .runbar.compact button { min-height: 28px; padding: 2px 8px; }
         .runbar.compact #NBox, .runbar.compact #NBoxContinue { width: 4.5em; }
-        .ai_kolom { display: flex; flex-direction: column; gap: 10px; }
+        .ai_kolom { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
         @media (max-width: 960px) { .topbar.top_card { grid-template-columns: minmax(0, 1fr); } }
         #AI_hulpje_dialog { display: block; }
-        #AI_vraag { width: 100%; }
-        #AIAntwoord { background: var(--kleur-ai); padding: 10px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
-        #AIresponse { width: 100%; font: inherit; }
+        #AI_vraag { width: 100%; margin-top: 8px; }
+        #AIAntwoord { background: var(--kleur-ai); padding: 10px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.4); flex: 1; display: flex; min-height: 0; }
+        #AIresponse { width: 100%; font: inherit; flex: 1; min-height: 0; resize: none; }
+        @media (max-width: 960px) { #AIresponse { min-height: 220px; } }
         .uitleg_regel { font-weight: normal; font-size: 0.85rem; white-space: nowrap; }
         .uitleg_regel input[type="text"] { width: 3em; min-height: 28px; padding: 2px 6px; }
         .uitleg_regel button { min-height: 28px; padding: 2px 10px; }
@@ -875,7 +876,7 @@
                     <input type="text" id="AI_vraag" value="" aria-label="Vraag aan de AI-hulp">
                 </div>
                 <div id="AIAntwoord">
-                    <textarea id="AIresponse" rows="12" spellcheck="false" aria-label="Antwoord van de AI-hulp">Hallo, je kunt op de volgende manieren hulp krijgen bij het modelleren:
+                    <textarea id="AIresponse" rows="3" spellcheck="false" aria-label="Antwoord van de AI-hulp">Hallo, je kunt op de volgende manieren hulp krijgen bij het modelleren:
 1. Uitleg over Modelregels of Startwaarden: Gebruik de knop Uitleg bij Modelregels of Startwaarden
 2. Specifieke modelregel of startwaarde: Vul een specifiek regelnummer in en druk op enter
 3. Stel een vraag in het tekstvak hierboven om elke andere vraag te stellen.
