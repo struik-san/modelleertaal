@@ -1091,9 +1091,9 @@
                     replot();
                 }
                 knop.click(function() { zet(false); });
-                // Klik op een meetpunt = ga naar de bijbehorende rij in de tabel (en markeer die).
+                // Klik op een meetpunt = markeer de bijbehorende rij in de tabel (zonder te scrollen).
                 // Klik ergens anders op de grafiek = beeldvullend.
-                function naarTabelrij(rowIndex) {
+                function markeerTabelrij(rowIndex) {
                     var rij = zoekRij(rowIndex);
                     if (!rij.length && m.results_available()) {
                         m.print_table(m.results.length);   // verborgen rijen uitklappen
@@ -1102,7 +1102,6 @@
                     if (!rij.length) return;
                     $('#datatable tr.gekozen').removeClass('gekozen');
                     rij.addClass('gekozen');
-                    rij[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
                 }
                 function zoekRij(rowIndex) {
                     return $('#datatable tbody tr').filter(function() {
@@ -1113,9 +1112,7 @@
                     if (item) {
                         if (item.series.mt_previous) return;     // grijze lijn van de vorige run
                         var rowIndex = m.get_result_rowIndex(item.dataIndex);
-                        var wasVol = kaart.hasClass('vol');
-                        if (wasVol) zet(false);                  // eerst terug, anders zie je de tabel niet
-                        setTimeout(function() { naarTabelrij(rowIndex); }, wasVol ? 250 : 0);
+                        markeerTabelrij(rowIndex);
                     } else if (!kaart.hasClass('vol')) {
                         zet(true);
                     }
