@@ -767,6 +767,12 @@
         .top_left .card { margin-top: 0; }
         .top_left .brand { display: block; }
         .top_left .powered { display: block; margin-top: 2px; }
+        .titelrij { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; }
+        .titelrij h1 { margin: 0; }
+        .runbar.compact { padding: 6px 10px; gap: 6px 12px; font-size: 0.9rem; }
+        .runbar.compact #run { padding: 4px 16px; font-size: 1rem; min-height: 30px; }
+        .runbar.compact input[type="text"], .runbar.compact button { min-height: 28px; padding: 2px 8px; }
+        .runbar.compact #NBox, .runbar.compact #NBoxContinue { width: 4.5em; }
         .ai_kolom { display: flex; flex-direction: column; gap: 10px; }
         @media (max-width: 960px) { .topbar.top_card { grid-template-columns: minmax(0, 1fr); } }
         #AI_hulpje_dialog { display: block; }
@@ -800,7 +806,10 @@
     <header class="topbar card top_card">
     <div class="top_left">
             <div class="brand">
+                <div class="titelrij">
                 <h1><img class="logo" src="images/Logo.jpg" alt="Logo"><a id="title" href="https://github.com/tomkooij/modelleertaal">Modelleren met hulpje</a></h1>
+                <span class="bmc_plek"><script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="struiklab" data-color="#fef9c2" data-emoji="☕"  data-font="Cookie" data-text="" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#FFDD00" ></script></span>
+                </div>
                 <span class="powered">Powered by <a href="https://www.struiklab.nl/">StruikLab</a> &amp; <a href="https://www.tomkooij.nl/modelleertaal/index.html#model=examenvwo2005">Tom Kooij</a></span>
             </div>
             <div class="model_select">
@@ -817,6 +826,22 @@
                 <button id="open_file" type="button">Open model van computer</button>
                 <button id="download_xml" type="button">Sla model op als:</button>
                 <input type="text" id="xml_filename" value="model.xml" size="15" aria-label="Bestandsnaam">
+            </div>
+            <div class="card runbar compact">
+                <button id="run" type="button" title="Run: voer het model uit (Ctrl+Enter)">&#9654; Run</button>
+                <label>Aantal iteraties:
+                    <input type="text" id="NBox" value="1000" inputmode="numeric">
+                </label>
+                <span id="continue_dialog">
+                    <button id="continue" type="button">Voeg toe:</button>
+                    <input type="text" id="NBoxContinue" value="10" inputmode="numeric" aria-label="Aantal extra iteraties">
+                    iteraties
+                </span>
+                <span id="debugger_dialog">
+                    Debugger:
+                    <button id="trace" type="button">Volgende regel</button>
+                </span>
+                <span id="status_bar" role="status" aria-live="polite"></span>
             </div>
         <section class="card area_model" aria-label="Model">
             <div class="model_title" id="titel_rij" hidden>
@@ -846,9 +871,8 @@
     <div class="top_right">
             <div class="ai_kolom">
                 <div id="AI_hulpje_dialog">
-                    Stel hier je vraag over het model of een algemene modelleervraag. Druk daarna op Enter.<br>
+                    Stel hier je vraag over het model. Druk daarna op Enter.<br>
                     <input type="text" id="AI_vraag" value="" aria-label="Vraag aan de AI-hulp">
-                    <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="struiklab" data-color="#fef9c2" data-emoji="☕"  data-font="Cookie" data-text="" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#FFDD00" ></script>
                 </div>
                 <div id="AIAntwoord">
                     <textarea id="AIresponse" rows="12" spellcheck="false" aria-label="Antwoord van de AI-hulp">Hallo, je kunt op de volgende manieren hulp krijgen bij het modelleren:
@@ -864,22 +888,6 @@ Succes!</textarea>
     </header>
 
     <main>
-        <div class="card runbar">
-            <button id="run" type="button" title="Run: voer het model uit (Ctrl+Enter)">&#9654; Run</button>
-            <label>Aantal iteraties:
-                <input type="text" id="NBox" value="1000" inputmode="numeric">
-            </label>
-            <span id="continue_dialog">
-                <button id="continue" type="button">Voeg toe:</button>
-                <input type="text" id="NBoxContinue" value="10" inputmode="numeric" aria-label="Aantal extra iteraties">
-                iteraties
-            </span>
-            <span id="debugger_dialog">
-                Debugger:
-                <button id="trace" type="button">Volgende regel</button>
-            </span>
-            <span id="status_bar" role="status" aria-live="polite"></span>
-        </div>
 
         <div id="message" role="alert"></div>
 
