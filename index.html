@@ -437,6 +437,16 @@
             font-family: sans-serif;
         }
 
+        /* grafiek beeldvullend (optie) */
+        .graph_tools { display: flex; justify-content: flex-end; margin-bottom: 6px; }
+        .graph_tools button { min-height: 28px; padding: 2px 10px; font-size: 0.85rem; }
+        body.graph_vol { overflow: hidden; }
+        .area_graph.vol {
+            position: fixed; inset: 0; z-index: 1000; margin: 0; border-radius: 0;
+            display: flex; flex-direction: column; overflow: auto; padding: 12px 16px;
+        }
+        .area_graph.vol #graph { flex: 1 1 auto; height: auto; min-height: 300px; }
+
         .placeholder {
             display: flex;
             align-items: center;
@@ -889,6 +899,7 @@
     </div>
     <div class="top_right">
         <section class="card results area_graph" aria-label="Grafiek">
+        <div class="graph_tools"><button id="graph_vol" type="button" title="Maak de grafiek beeldvullend (Esc om te sluiten)">&#x26F6; Beeldvullend</button></div>
         <div id="graph" class="graph"></div>
         <div id="graph_note"></div>
         <div id="graph_tabs" aria-label="Automatische grafieken"></div>
@@ -1060,6 +1071,32 @@
         $(document).ready(function() {
             // AIhelp: laad de AI-hulp (gebruikt m, active_url uit config.js)
             $.getScript('modelleer-AI.js');
+
+            // Grafiek beeldvullend (optie): knop, Esc, en ook echt schermvullend waar de browser dat toestaat
+            (function() {
+                var kaart = $('.area_graph'), knop = $('#graph_vol');
+                function replot() {
+                    setTimeout(function() { if (m.results_available()) m.do_plot(); }, 120);
+                }
+                function zet(aan) {
+                    kaart.toggleClass('vol', aan);
+                    $('body').toggleClass('graph_vol', aan);
+                    knop.html(aan ? '&#x2715; Sluiten' : '&#x26F6; Beeldvullend');
+                    try {
+                        if (aan && kaart[0].requestFullscreen) kaart[0].requestFullscreen().catch(function() {});
+                        else if (!aan && document.fullscreenElement) document.exitFullscreen();
+                    } catch (e) { /* alleen het venster vullen is ook goed */ }
+                    replot();
+                }
+                knop.click(function() { zet(!kaart.hasClass('vol')); });
+                $(document).on('keydown', function(e) {
+                    if (e.key === 'Escape' && kaart.hasClass('vol')) zet(false);
+                });
+                document.addEventListener('fullscreenchange', function() {
+                    // gebruiker sloot het schermvullende venster zelf (bv. met Esc)
+                    if (!document.fullscreenElement && kaart.hasClass('vol')) zet(false);
+                });
+            })();
 
             // customize titel
             $('#title').text(title);
