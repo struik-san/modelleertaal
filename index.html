@@ -438,7 +438,8 @@
         }
 
         /* grafiek beeldvullend (optie) */
-        #graph_vol { margin-left: auto; min-height: 28px; padding: 2px 10px; font-size: 0.85rem; }
+        #graph_vol { display: none; margin-left: auto; min-height: 28px; padding: 2px 10px; font-size: 0.85rem; }
+        .area_graph.vol #graph_vol { display: inline-block; }
         body.graph_vol { overflow: hidden; }
         .area_graph:not(.vol) #graph canvas { cursor: zoom-in; }
         .area_graph.vol {
@@ -918,7 +919,7 @@
             </div>
             <label><input type="checkbox" id="multiplot"> meerdere grafieken in één figuur</label>
             <label title="Uit: de verticale as wordt automatisch geschaald"><input type="checkbox" id="yaxis_zero" checked> verticale as vanaf 0</label>
-            <button id="graph_vol" type="button" title="Maak de grafiek beeldvullend (Esc om te sluiten)">&#x26F6; Beeldvullend</button>
+            <button id="graph_vol" type="button" title="Sluit de beeldvullende grafiek (Esc)">&#x2715; Sluiten</button>
         </div>
         <div id="clickdata"></div>
     </section>
@@ -1072,7 +1073,7 @@
             // AIhelp: laad de AI-hulp (gebruikt m, active_url uit config.js)
             $.getScript('modelleer-AI.js');
 
-            // Grafiek beeldvullend (optie): knop, Esc, en ook echt schermvullend waar de browser dat toestaat
+            // Grafiek beeldvullend (optie): klik op de grafiek; sluiten met knop Sluiten, Esc, en ook echt schermvullend waar de browser dat toestaat
             (function() {
                 var kaart = $('.area_graph'), knop = $('#graph_vol');
                 function replot() {
@@ -1081,14 +1082,13 @@
                 function zet(aan) {
                     kaart.toggleClass('vol', aan);
                     $('body').toggleClass('graph_vol', aan);
-                    knop.html(aan ? '&#x2715; Sluiten' : '&#x26F6; Beeldvullend');
                     try {
                         if (aan && kaart[0].requestFullscreen) kaart[0].requestFullscreen().catch(function() {});
                         else if (!aan && document.fullscreenElement) document.exitFullscreen();
                     } catch (e) { /* alleen het venster vullen is ook goed */ }
                     replot();
                 }
-                knop.click(function() { zet(!kaart.hasClass('vol')); });
+                knop.click(function() { zet(false); });
                 // klik op de grafiek (niet op een meetpunt: die toont de tabelrij) = beeldvullend
                 $('#graph').on('plotclick', function(event, pos, item) {
                     if (!item && !kaart.hasClass('vol')) zet(true);
