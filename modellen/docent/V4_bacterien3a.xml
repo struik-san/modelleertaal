@@ -1,0 +1,16 @@
+﻿<modelleertaal>
+N = 1500
+<startwaarden>
+' startwaarden
+bacterien = 100 ' aantal
+groei_bacterien = 0,20 ' groeifactor
+t = 0        ' dag
+dt = 1       ' dag
+</startwaarden>
+<modelregels>
+' modelregels
+bacterien = bacterien + groei_bacterien*bacterien
+t = t + dt
+als bacterien >= 1000000 dan stop eindals
+</modelregels>
+</modelleertaal>

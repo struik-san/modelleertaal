@@ -1,0 +1,36 @@
+﻿<modelleertaal>
+N = 50
+<startwaarden>
+' startwaarden
+bacterien = 100 ' aantal
+groei_bacterien = 0,20 ' groeifactor
+mos = 10000       ' aantal
+groei_mos = 1000  ' aantal
+microhap = 10     ' aantal
+groei_microhap = 0,10 'groeifactor
+t = 0        ' dag
+dt = 1       ' dag
+</startwaarden>
+<modelregels>
+' modelregels
+bacterien = bacterien + groei_bacterien*bacterien
+mos = mos + groei_mos
+microhap = microhap + groei_microhap*microhap
+als mos >= bacterien
+dan mos = mos - bacterien
+anders 
+	bacterien = mos
+	mos = 0	
+eindals
+
+als bacterien >= microhap
+dan bacterien = bacterien - microhap
+anders
+	microhap = bacterien
+    bacterien = 0
+eindals
+
+t = t + dt
+als bacterien >= 1000000 dan stop eindals
+</modelregels>
+</modelleertaal>

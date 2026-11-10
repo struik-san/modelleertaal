@@ -1,0 +1,28 @@
+﻿<modelleertaal>
+N = 200
+<startwaarden>
+'startwaarden
+m  = 10   'kg
+g  = 9,81 'm/s2
+v  = 0    'm/s
+h  = 20   'm
+t  = 0    's
+dt = 0,1  's
+
+
+</startwaarden>
+<modelregels>
+'modelregels
+Fz = m*g
+Fres = -Fz
+a  = Fres / m
+dv = a*dt
+v  = v + dv
+dh = v*dt
+h  = h + dh
+t  = t + dt
+als (h<0) dan stop
+eindals
+
+</modelregels>
+</modelleertaal>

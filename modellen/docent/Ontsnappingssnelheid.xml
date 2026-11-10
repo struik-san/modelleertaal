@@ -1,0 +1,28 @@
+﻿<modelleertaal>
+N = 300000
+<startwaarden>
+'startwaarden
+h  = 0    'm (hoogte)
+v  = 1e3 'm/s (startsnelheid)
+m  = 100e3 'massa raket
+M  = 5,972e24 'kg (massa Aarde)
+R  = 6,371e6 'm (straal Aarde)
+G  = 6,674e-11 'Nm2kg-2
+t  = 0 's
+dt = 1 's
+</startwaarden>
+<modelregels>
+'modelregels
+Fg   = -G*m*M/(R+h)^2
+Fres = Fg
+a = Fres/m
+v = v + a*dt
+h = h + v*dt
+ALS (h < 0) DAN STOP EINDALS
+Ekin = 0,5*m*v^2
+Eg   = -G*m*M/(R+h)
+Etot = Ekin + Eg
+t = t + dt
+
+</modelregels>
+</modelleertaal>

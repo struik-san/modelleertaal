@@ -1,0 +1,28 @@
+﻿<modelleertaal>
+N = 1000
+<startwaarden>
+'startwaarden
+t = 0  's
+dt = 0,001  's
+m = 0,05  'kg
+v = 0  'm/s
+u = -0,040 'm
+C = 8,0 'N/m
+k = 0,1 'wrijvingscoefficient
+</startwaarden>
+<modelregels>
+'modelregels
+Fv = -C * u
+Fw = k * v
+Fres = Fv - Fw
+a = Fres / m
+dv = a * dt
+v = v + dv
+u = u + v * dt
+Ekin = 0,5 * m * v^2
+Eveer = 0,5 * C * u^2
+Etot = Ekin+Eveer
+t = t + dt
+
+</modelregels>
+</modelleertaal>

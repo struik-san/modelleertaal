@@ -1,0 +1,29 @@
+﻿<modelleertaal>
+<startwaarden>
+'startwaarden
+m = 0,005 'kg
+g = 9,81
+h = 1,5 'm
+v = 15,0 'm/s
+t = 0 's
+dt = 0,01
+Fz=...
+
+
+
+
+</startwaarden>
+<modelregels>
+'modelregels
+Fres=Fz
+a=Fres/m
+v=v+a*dt
+h=h+v*dt
+t=t+dt
+
+
+
+
+
+</modelregels>
+</modelleertaal>

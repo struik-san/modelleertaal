@@ -5,6 +5,9 @@ var path = require('path');
 var evaluator_js = require("../evaluator.js");
 var autoplot = require("../autoplot.js");
 
+// leerlingopgaven waarin bewust nog variabelen ontbreken (eigen modellen, niet van upstream)
+var INCOMPLETE = ['6_ParachuteSpringer.xml'];
+
 function run(startwaarden, modelregels, N) {
     var model = new evaluator_js.Model();
     model.startwaarden = startwaarden;
@@ -76,7 +79,7 @@ describe('autoplot.js - kies automatisch relevante grafieken', function() {
         var folder = path.join(__dirname, '..', 'modellen');
         var count = 0;
         fs.readdirSync(folder).forEach(function(fn) {
-            if (!/\.xml$/.test(fn) || fn == 'leeg.xml') return;
+            if (!/\.xml$/.test(fn) || /leeg.xml$/.test(fn) || INCOMPLETE.indexOf(fn) >= 0) return;
             var model = new evaluator_js.Model();
             model.readBogusXMLFile(path.join(folder, fn));
             if (/\.\.\.|…/.test(model.modelregels + model.startwaarden)) return; // in te vullen door leerling

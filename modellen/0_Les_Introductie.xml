@@ -1,0 +1,24 @@
+﻿<modelleertaal>
+<startwaarden>
+'startwaarden
+g = 9,81 'm/s^2
+m = 100 'kg (steen)
+v = 0   'm/s (startsnelheid)
+x = 0   'm (startpositie)
+k = 0,020  '(luchtwrijvingsfactor)
+t = 0    's (starttijd)
+dt = 0,1 's (stapgrootte)
+
+</startwaarden>
+<modelregels>
+'modelregels
+Fz   = m * g
+Fw   = k*v^2
+Fres = Fz - Fw
+a  = Fres / m
+dv = a*dt
+v  = v + dv
+t  = t + dt
+
+</modelregels>
+</modelleertaal>

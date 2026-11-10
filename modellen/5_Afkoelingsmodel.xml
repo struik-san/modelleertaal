@@ -1,0 +1,25 @@
+﻿<modelleertaal>
+<startwaarden>
+'startwaarden
+r = 0,1
+A = 4 * pi * r^2
+V = (4/3) * pi * r^3
+rho = …
+m = rho * V
+sig = 5,67*10^-8
+c = …
+dt = 5
+t = 0
+T = 500
+
+</startwaarden>
+<modelregels>
+'modelregels
+Puit = sig * A * T^4
+dQ = -Puit * dt
+dT = dQ / (c*m)
+T = T + dT
+t = t + dt
+
+</modelregels>
+</modelleertaal>

@@ -1,0 +1,15 @@
+﻿<modelleertaal>
+N = 15
+<startwaarden>
+' startwaarden
+spaarpot = 15  'euro
+zakgeld = 3	   'euro
+t = 0          'week
+dt = 1         'week
+</startwaarden>
+<modelregels>
+' modelregels
+spaarpot = spaarpot + zakgeld
+t = t + dt
+</modelregels>
+</modelleertaal>

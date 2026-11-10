@@ -1,0 +1,46 @@
+﻿<modelleertaal>
+N = 1200
+<startwaarden>
+'startwaarden
+Fstuw = 25e6 'N 
+R = 6,371e6 'm straal van de aarde
+m_leeg = 137000 'kg 
+mb = 2,2e6 'kg 
+m = m_leeg + mb 
+h = 22 'm halve hoogte 
+G = 6,674e-11 
+M = 5,972e24 'kg
+dmb = 14000 'kg/s 
+d = 10,1 'm diameter
+A = 0,25*pi*d^2 'm2 frontaal opp
+Cw = 0,2
+rho0 = 1,29 'dichtheid lucht zeenivo
+v = 0 'm/s 
+t = 0 's
+dt = 1 's 
+
+
+</startwaarden>
+<modelregels>
+'modelregels
+
+als m <= m_leeg dan 
+	m = m_leeg 
+    Fstuw = 0
+eindals
+
+rho = rho0*(1/2)^(h/5500)
+Fw = -teken(v)*0,5*Cw*rho*A*v^2
+
+r    = R + h 
+Fg   = -G*(m*M)/r^2
+Fres = Fstuw + Fg + Fw
+
+a = Fres / m 
+v = v + a*dt 
+h = h + v*dt
+als (h < 0) dan stop eindals
+m = m - dmb 
+t = t + dt
+</modelregels>
+</modelleertaal>

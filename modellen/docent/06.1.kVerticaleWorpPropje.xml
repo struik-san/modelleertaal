@@ -1,0 +1,31 @@
+﻿<modelleertaal>
+N = 2000
+<startwaarden>
+'startwaarden
+m = 0,005 'kg
+d = 0,06 'm
+g = 9,81 'm/s2
+h = 1,5 'm
+v = 15,0 'm/s
+t = 0 's
+dt = 0,001 's
+Fz=-m*g
+rho=1,3 'kg/m3
+Cw=0,47
+A=pi*(d/2)^2
+k=0,5*rho*Cw*A
+
+</startwaarden>
+<modelregels>
+'modelregels
+k=0,5*rho*Cw*A
+Fw=k*v^2
+Fres=Fz+Fw
+a=Fres/m
+v=v+a*dt
+h=h+v*dt
+t=t+dt
+als (h<=0) dan STOP eindals
+
+</modelregels>
+</modelleertaal>

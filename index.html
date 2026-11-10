@@ -4,9 +4,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Modelleertaal webapp</title>
+    <title>Modelleren met hulpje</title>
 
-    <script src="config.js"></script>
+    <script src="config.js?v=<?php echo time(); ?>"></script>
     <!--
 
     Note to self:
@@ -87,13 +87,18 @@
     <link rel="stylesheet" href="scripts/codemirror.css">
     <style>
         :root {
-            --bg: #f3f4f6;
+            --bg: lightgrey;
             --card: #ffffff;
             --border: #d1d5db;
             --text: #111827;
             --muted: #4b5563;
             --primary: #1d4ed8;
             --primary-dark: #1e3a8a;
+            /* AIhelp kleuren */
+            --kleur-top: #FEF9C2;
+            --kleur-ai: lightblue;
+            --kleur-run: #ECFCCA;
+            --kleur-tabel: #FFEDD4;
         }
 
         * {
@@ -750,6 +755,26 @@
             gap: 8px;
         }
 
+        /* ===== AIhelp ===== */
+        .card.top_card { background: var(--kleur-top); }
+        .card.runbar { background: var(--kleur-run); }
+        .card.area_table { background: var(--kleur-tabel); }
+        .card.area_model h2.ai_kop { background: var(--kleur-ai); padding: 4px 8px; border-radius: 6px; color: var(--text); }
+        .brand img.logo { height: 40px; vertical-align: middle; margin-right: 10px; }
+        .powered { color: var(--muted); font-size: 0.8rem; }
+        .ai_grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-top: 10px; }
+        @media (max-width: 800px) { .ai_grid { grid-template-columns: 1fr; } }
+        #AI_hulpje_dialog { display: block; }
+        #AI_vraag { width: 100%; }
+        #AIAntwoord { background: var(--kleur-ai); padding: 10px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
+        #AIresponse { width: 100%; font: inherit; }
+        .uitleg_regel { font-weight: normal; font-size: 0.85rem; white-space: nowrap; }
+        .uitleg_regel input[type="text"] { width: 3em; min-height: 28px; padding: 2px 6px; }
+        .uitleg_regel button { min-height: 28px; padding: 2px 10px; }
+        .bmc-btn { display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 4px; font-size: 20px !important; height: 32px !important; padding: 2px 6px !important; margin-left: 10px; }
+        .bmc-btn svg { width: 25px !important; height: 25px !important; }
+        .bmc-btn-text { line-height: 1; vertical-align: middle; }
+
         footer {
             margin-top: 14px;
             color: var(--muted);
@@ -767,9 +792,10 @@
 
 
 <body>
-    <header class="topbar">
+    <header class="topbar card top_card">
         <div class="brand">
-            <h1><a id="title" href="https://github.com/tomkooij/modelleertaal">Modelleertaal</a></h1>
+            <h1><img class="logo" src="images/Logo.jpg" alt="Logo"><a id="title" href="https://github.com/tomkooij/modelleertaal">Modelleren met hulpje</a></h1>
+            <span class="powered">Powered by <a href="https://www.struiklab.nl/">StruikLab</a> &amp; <a href="https://www.tomkooij.nl/modelleertaal/index.html#model=examenvwo2005">Tom Kooij</a></span>
             <span id="classic_link">Liever de oude indeling? Gebruik <a href="https://www.tomkooij.nl/modelleertaal-classic" title="De vorige versie van deze webapp, met de oude indeling">Modelleertaal classic</a>.</span>
         </div>
         <div class="model_select">
@@ -786,6 +812,22 @@
             <button id="open_file" type="button">Open model van computer</button>
             <button id="download_xml" type="button">Sla model op als:</button>
             <input type="text" id="xml_filename" value="model.xml" size="15" aria-label="Bestandsnaam">
+        </div>
+        <div class="ai_grid" style="flex-basis:100%">
+            <div id="AI_hulpje_dialog">
+                Stel hier je vraag over het model of een algemene modelleervraag. Druk daarna op Enter.<br>
+                <input type="text" id="AI_vraag" value="" aria-label="Vraag aan de AI-hulp">
+                <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="struiklab" data-color="#fef9c2" data-emoji="☕"  data-font="Cookie" data-text="" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#FFDD00" ></script>
+            </div>
+            <div id="AIAntwoord">
+                <textarea id="AIresponse" rows="12" spellcheck="false" aria-label="Antwoord van de AI-hulp">Hallo, je kunt op de volgende manieren hulp krijgen bij het modelleren:
+1. Uitleg over Modelregels of Startwaarden: Gebruik de knop Uitleg bij Modelregels of Startwaarden
+2. Specifieke modelregel of startwaarde: Vul een specifiek regelnummer in en druk op enter
+3. Stel een vraag in het tekstvak links om elke andere vraag te stellen.
+
+Het kan een paar seconden duren voordat het antwoord in deze textbox verschijnt.
+Succes!</textarea>
+            </div>
         </div>
     </header>
 
@@ -817,11 +859,19 @@
                 </div>
                 <div class="editors">
                     <div>
-                        <h2>Modelregels</h2>
+                        <h2 class="ai_kop">Modelregels
+                            <span id="ModelregelsUitleg_dialog" class="uitleg_regel">
+                                <input id="ModelregelsUitleg" type="button" value="Uitleg">
+                                regelnr: <input type="text" id="ModelRegelNr" value="" size="2">
+                            </span></h2>
                         <textarea id="modelregels" rows="15" cols="30" spellcheck="false">//Modelregels:</textarea>
                     </div>
                     <div>
-                        <h2>Startwaarden</h2>
+                        <h2 class="ai_kop">Startwaarden
+                            <span id="StartwaardenUitleg_dialog" class="uitleg_regel">
+                                <input id="StartwaardenUitleg" type="button" value="Uitleg">
+                                regel: <input type="text" id="StartwaardenRegelNr" value="" size="2">
+                            </span></h2>
                         <textarea id="startwaarden" rows="15" cols="20" spellcheck="false">//Startwaarden:</textarea>
                     </div>
                 </div>
@@ -933,7 +983,7 @@
 
     <!-- jQuery is included in head section -->
     <!-- config.js included at the top of this file -->
-    <script src="modellen/models.js"></script>
+    <script src="modellen/models.js?v=<?php echo time(); ?>"></script>
     <script src="scripts/modelleertaal-app.browser.js"></script>
     <script src="scripts/codemirror.js"></script>
     <script src="scripts/codemirror-mode-modelleertaal.js"></script>
@@ -963,6 +1013,24 @@
         // (voordat het model geladen wordt: zo verspringt de pagina niet)
         activeer_profiel(profiellen[actieve_profiel]);
 
+        // AIhelp: docentmodus. index.html?teacher=1 toont ook modellen met teacherOnly (blijft onthouden in de sessie)
+        (function() {
+            var p = new URLSearchParams(window.location.search);
+            var t = p.get('teacher');
+            var isTeacher;
+            try {
+                if (t === '0' || t === 'false') sessionStorage.removeItem('isTeacher');
+                else if (t === '1' || t === 'true') sessionStorage.setItem('isTeacher', 'true');
+                isTeacher = sessionStorage.getItem('isTeacher') === 'true';
+            } catch (e) { isTeacher = (t === '1' || t === 'true'); }
+            if (t !== null) {
+                history.replaceState(null, '', window.location.pathname + window.location.hash);
+            }
+            if (!isTeacher && Array.isArray(model_index)) {
+                window.model_index = model_index.filter(function(mi) { return !mi.teacherOnly; });
+            }
+        })();
+
         var m = new modelleertaalapp_js.ModelleertaalApp({
             // debug uitvoer in console: index.html#debug
             debug: /(^#|&)debug\b/.test(window.location.hash),
@@ -971,6 +1039,9 @@
         });
 
         $(document).ready(function() {
+            // AIhelp: laad de AI-hulp (gebruikt m, active_url uit config.js)
+            $.getScript('modelleer-AI.js');
+
             // customize titel
             $('#title').text(title);
             $('#title').attr('href', title_link);

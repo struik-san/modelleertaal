@@ -1,0 +1,24 @@
+﻿<modelleertaal>
+N = 100
+<startwaarden>
+' startwaarden
+spaargeld = 50 'euro
+t = 0  ' dag 
+dt = 1 ' dag
+</startwaarden>
+<modelregels>
+' modelregels
+als spaargeld > 20 dan kosten = 3,4
+anders kosten = 1,4 
+eindals
+
+spaargeld = spaargeld - kosten 
+
+t = t + dt 
+
+als spaargeld < 0 dan stop
+eindals
+
+
+</modelregels>
+</modelleertaal>

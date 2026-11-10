@@ -1,0 +1,27 @@
+﻿<modelleertaal>
+N = 50000
+<startwaarden>
+'startwaarden
+t=0	         's
+dt=0,2	     's
+T_lucht=0    'C
+T_steen=250  'C
+V_lucht=35,0 'C
+rho_lucht=1,293 'kg/m3
+m_lucht=V_lucht*rho_lucht 'kg
+m_steen=28,0 'kg
+c_lucht=1e3  'J/(kg.K)
+c_steen=820  'J/(kg.K)
+k=40         'W/K 
+</startwaarden>
+<modelregels>
+'modelregels
+P = k * (T_steen - T_lucht)
+T_lucht = T_lucht + P*dt/(c_lucht*m_lucht)
+T_steen = T_steen - P*dt/(c_steen*m_steen)
+als (T_steen-T_lucht) < 1,0
+dan stop eindals
+t = t + dt
+
+</modelregels>
+</modelleertaal>

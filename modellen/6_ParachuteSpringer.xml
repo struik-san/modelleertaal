@@ -1,0 +1,29 @@
+﻿<modelleertaal>
+N = 10000
+<startwaarden>
+'startwaarden
+t = 0
+dt = 1 's
+h = 37000 'm 
+v = 0
+rho0 = 1.29  'dichtheid
+m = 120
+g = -9.81
+
+</startwaarden>
+<modelregels>
+'modelregels
+
+als h>1500 dan A=0.75 anders A=4.8 eindals
+
+
+Fz = m*g
+Fw = 0.5*Cw*rho*A*v^2
+Fres = Fw+Fz
+a = Fres/m
+v = v+a*dt
+h = h+v*dt
+t = t+dt
+
+</modelregels>
+</modelleertaal>

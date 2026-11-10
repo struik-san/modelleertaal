@@ -1,0 +1,35 @@
+﻿<modelleertaal>
+N = 2000
+<startwaarden>
+'startwaarden
+m  = 10   'kg
+g  = 9,81 'm/s2
+v  = 0    'm/s
+h  = 20   'm
+t  = 0    's
+f  = 0,85 'stuitfactor
+dt = 0,01  's
+
+
+
+</startwaarden>
+<modelregels>
+'modelregels
+Fz = m*g
+Fres = -Fz
+a  = Fres / m
+dv = a*dt
+v  = v + dv
+als h < 0,00 dan 
+   v = abs(v)*f
+eindals
+dh = v*dt
+h  = h + dh
+t  = t + dt
+
+
+
+
+
+</modelregels>
+</modelleertaal>

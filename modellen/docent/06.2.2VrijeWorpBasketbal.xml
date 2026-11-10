@@ -1,0 +1,31 @@
+﻿<modelleertaal>
+N = 10000
+<startwaarden>
+x = 0,35 'm
+y = 2,32 'm
+vx = 4,6 'm/s
+vy = 5,4 'm/s
+g = -9,81 'm/s2
+t = 0 's
+dt = 0,0001 's
+
+m = 0,6 'kg
+
+</startwaarden>
+<modelregels>
+'Examen VWO 2022-I
+dx = vx * dt
+x = x + dx
+dvy = g * dt
+vy = vy + dvy
+dy = vy * dt
+y = y + dy
+
+v = sqrt(vx^2+vy^2)
+Ez = -m*g*y
+Ek = 0,5*m*v^2
+Etot = Ez + Ek
+t = t + dt
+als (y<3,05) en (vy<0) en (x>4,58) en (x<4,7) dan stop eindals
+</modelregels>
+</modelleertaal>

@@ -17,6 +17,7 @@ module.exports = function(grunt) {
           '!Gruntfile.js',
           '!node_modules/**/*',
           '!js/*',
+          '!modelleer-AI.js',
           '!scripts/*'
         ]
 

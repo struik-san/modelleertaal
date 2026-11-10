@@ -1,0 +1,19 @@
+﻿<modelleertaal>
+N = 10000
+<startwaarden>
+'startwaarden
+N = 10^12 	'aantal kernen Pb-214
+t_Pb = … 	'halveringstijd van Pb-214 in seconden
+t = 0 		's
+dt = 1 		's
+
+</startwaarden>
+<modelregels>
+'modelregels
+A_Pb = … 	'activiteit van Pb-214
+dN = A_Pb*dt
+N = N - dN
+t = t + dt
+
+</modelregels>
+</modelleertaal>

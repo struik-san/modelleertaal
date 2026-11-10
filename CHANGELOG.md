@@ -1,5 +1,11 @@
 # Changelog
 
+## [6.1.0-AI] (Struiklab)
+10 nov 2026
+- AIhelp opnieuw gebouwd bovenop upstream (Tom Kooij) v6.1-grafisch-dev: automatische grafieken, Nederlandse foutmeldingen, nieuwe layout, compiler-fixes.
+- Behouden: AI-uitleg (modelleer-AI.js), eigen kleuren en logo, docentmodus (?teacher=1), eigen modellen en config.js.
+- Oude AI-versie staat in tag pre-upstream-v6 / branch AIHelp.
+
 ## [Unreleased]
 
 ### Webapp

@@ -1,0 +1,38 @@
+﻿<modelleertaal>
+N = 5000
+<startwaarden>
+// startwaarden
+// SI-eenheden
+t = 0
+dt = 0,001
+y = 0,68
+v = 0
+m = 85
+g = 9,81
+C = 8600
+yB = 1,12
+
+</startwaarden>
+<modelregels>
+// V6 H14 60 Sprong bij volleybal oplossing
+Fz= -m * g
+als (y < yB) dan
+  Fafzet = C * (yB - y)
+  Eafzet = 0,5 * C * (yB - y)^2
+anders
+  Fafzet = 0
+  Eafzet = 0
+eindals
+Fres = Fafzet + Fz
+a = Fres / m
+v = v + a * dt
+y = y + v * dt
+Ez    = m * g * y
+Ekin  = 0,5 * m * v^2
+Etot  = Eafzet + Ez + Ekin
+t = t + dt
+als (v < 0) dan stop
+eindals
+
+</modelregels>
+</modelleertaal>

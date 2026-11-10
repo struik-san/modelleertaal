@@ -1,0 +1,33 @@
+﻿<modelleertaal>
+N = 800
+<startwaarden>
+'startwaarden
+g   = 9,81  'm/s^2
+m   = 0,100 'kg
+v   = 10     'm/s 
+h   = 100 'm
+rho = 1,293 'kg/m3
+A   = 0,15 * 0,015 'm^2
+Cw  = 0,75
+t   = 0    's
+dt  = 0,01 's (stapgrootte)
+
+
+
+</startwaarden>
+<modelregels>
+'modelregels
+Fz   = -m * g
+Fw   = 0,5*rho*A*Cw*v^2
+Fres = Fz - teken(v)*Fw
+a  = Fres / m
+dv = a*dt
+v  = v + dv
+h  = h + v*dt
+t  = t + dt
+
+
+
+
+</modelregels>
+</modelleertaal>

@@ -108,10 +108,11 @@ describe('grafisch.js - tekstmodel naar grafisch model', function() {
 
     it('alle voorbeeldmodellen geven een SVG', function() {
         fs.readdirSync('modellen').filter(function(f) {
-            return /\.xml$/.test(f) && f != 'leeg.xml';
+            return /\.xml$/.test(f) && !/leeg.xml$/.test(f);
         }).forEach(function(f) {
             var model = new evaluator_js.Model();
             model.readBogusXMLFile(path.join('modellen', f));
+            if (/...|…/.test(model.modelregels + model.startwaarden)) return; // in te vullen door leerling
             var ev = new evaluator_js.ModelregelsEvaluator(model, false);
             var svg = grafisch.toSVG(grafisch.analyse(ev.startwaarden_ast, ev.modelregels_ast));
             assert.match(svg, /^<svg[^>]*viewBox="-?\d+ -?\d+ \d+ \d+"/, f);

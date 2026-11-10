@@ -39,6 +39,8 @@ function ModelleertaalApp(params) {
 
   this.debug = params.debug || false;
   this.version = version;
+  // AIhelp: random chatID zodat berichten van verschillende leerlingen niet door elkaar lopen
+  this.chatID = Math.floor(Math.random() * 1000000);
   if (this.debug) console.log('Modelleertaal App. ' + version);
 
   this.model_index = params.model_index || [];

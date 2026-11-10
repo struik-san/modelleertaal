@@ -1,3 +1,3 @@
 @echo off
-python update_models_js.py
+py update_models_js.py
 pause

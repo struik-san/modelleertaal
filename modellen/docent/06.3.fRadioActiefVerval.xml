@@ -1,0 +1,25 @@
+﻿<modelleertaal>
+N = 10000
+<startwaarden>
+'startwaarden
+N = 10^12 	'aantal kernen Pb-214
+t_Pb = 26,8*60 	'halveringstijd van Pb-214 in seconden
+t = 0 		's
+dt = 1 		's
+M = 0		'aantal kernen Bi-214
+t_Bi = 19,9*60 	'halveringstijd van Bi-214 in seconden
+
+</startwaarden>
+<modelregels>
+'modelregels
+A_Pb = ln(2)*N/t_Pb	'activiteit van Pb-214
+dN = A_Pb*dt
+N = N - dN
+M = M + dN
+A_Bi = ln(2)*M/t_Bi	'activiteit van Bi-214
+dM = A_Bi*dt
+M = M - dM
+t = t + dt
+
+</modelregels>
+</modelleertaal>
