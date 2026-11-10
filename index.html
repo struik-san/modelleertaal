@@ -570,6 +570,8 @@
             text-decoration: underline;
         }
 
+        table.table tr.gekozen td { background: #fde68a; font-weight: 600; }
+
         #clickdata {
             margin-top: 8px;
         }
@@ -1089,9 +1091,34 @@
                     replot();
                 }
                 knop.click(function() { zet(false); });
-                // klik op de grafiek (niet op een meetpunt: die toont de tabelrij) = beeldvullend
+                // Klik op een meetpunt = ga naar de bijbehorende rij in de tabel (en markeer die).
+                // Klik ergens anders op de grafiek = beeldvullend.
+                function naarTabelrij(rowIndex) {
+                    var rij = zoekRij(rowIndex);
+                    if (!rij.length && m.results_available()) {
+                        m.print_table(m.results.length);   // verborgen rijen uitklappen
+                        rij = zoekRij(rowIndex);
+                    }
+                    if (!rij.length) return;
+                    $('#datatable tr.gekozen').removeClass('gekozen');
+                    rij.addClass('gekozen');
+                    rij[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
+                }
+                function zoekRij(rowIndex) {
+                    return $('#datatable tbody tr').filter(function() {
+                        return $(this).children('td').first().text() === String(rowIndex);
+                    }).first();
+                }
                 $('#graph').on('plotclick', function(event, pos, item) {
-                    if (!item && !kaart.hasClass('vol')) zet(true);
+                    if (item) {
+                        if (item.series.mt_previous) return;     // grijze lijn van de vorige run
+                        var rowIndex = m.get_result_rowIndex(item.dataIndex);
+                        var wasVol = kaart.hasClass('vol');
+                        if (wasVol) zet(false);                  // eerst terug, anders zie je de tabel niet
+                        setTimeout(function() { naarTabelrij(rowIndex); }, wasVol ? 250 : 0);
+                    } else if (!kaart.hasClass('vol')) {
+                        zet(true);
+                    }
                 });
                 $(document).on('keydown', function(e) {
                     if (e.key === 'Escape' && kaart.hasClass('vol')) zet(false);
