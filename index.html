@@ -438,8 +438,7 @@
         }
 
         /* grafiek beeldvullend (optie) */
-        .graph_tools { display: flex; justify-content: flex-end; margin-bottom: 6px; }
-        .graph_tools button { min-height: 28px; padding: 2px 10px; font-size: 0.85rem; }
+        #graph_vol { margin-left: auto; min-height: 28px; padding: 2px 10px; font-size: 0.85rem; }
         body.graph_vol { overflow: hidden; }
         .area_graph.vol {
             position: fixed; inset: 0; z-index: 1000; margin: 0; border-radius: 0;
@@ -899,7 +898,6 @@
     </div>
     <div class="top_right">
         <section class="card results area_graph" aria-label="Grafiek">
-        <div class="graph_tools"><button id="graph_vol" type="button" title="Maak de grafiek beeldvullend (Esc om te sluiten)">&#x26F6; Beeldvullend</button></div>
         <div id="graph" class="graph"></div>
         <div id="graph_note"></div>
         <div id="graph_tabs" aria-label="Automatische grafieken"></div>
@@ -919,6 +917,7 @@
             </div>
             <label><input type="checkbox" id="multiplot"> meerdere grafieken in één figuur</label>
             <label title="Uit: de verticale as wordt automatisch geschaald"><input type="checkbox" id="yaxis_zero" checked> verticale as vanaf 0</label>
+            <button id="graph_vol" type="button" title="Maak de grafiek beeldvullend (Esc om te sluiten)">&#x26F6; Beeldvullend</button>
         </div>
         <div id="clickdata"></div>
     </section>
