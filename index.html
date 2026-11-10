@@ -6,7 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Modelleren met hulpje</title>
 
-    <script src="config.js?v=<?php echo time(); ?>"></script>
+    <!-- VERSIE: verhoog het nummer (?v=2 -> ?v=3) op alle drie de plekken (config.js, models.js,
+         modelleertaal-app.browser.js) bij elke update, zodat browsers de nieuwe bestanden ophalen. -->
+    <script src="config.js?v=2"></script>
     <!--
 
     Note to self:
@@ -1016,8 +1018,8 @@
 
     <!-- jQuery is included in head section -->
     <!-- config.js included at the top of this file -->
-    <script src="modellen/models.js?v=<?php echo time(); ?>"></script>
-    <script src="scripts/modelleertaal-app.browser.js"></script>
+    <script src="modellen/models.js?v=2"></script>
+    <script src="scripts/modelleertaal-app.browser.js?v=2"></script>
     <script src="scripts/codemirror.js"></script>
     <script src="scripts/codemirror-mode-modelleertaal.js"></script>
 
