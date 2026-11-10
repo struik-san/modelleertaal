@@ -773,8 +773,10 @@
         .runbar.compact #run { padding: 4px 16px; font-size: 1rem; min-height: 30px; }
         .runbar.compact input[type="text"], .runbar.compact button { min-height: 28px; padding: 2px 8px; }
         .runbar.compact #NBox, .runbar.compact #NBoxContinue { width: 4.5em; }
-        .ai_kolom { display: flex; flex-direction: column; gap: 10px; grid-column: 1 / -1; }
+        .ai_kolom { display: flex; flex-direction: column; gap: 10px; }
         .top_right .card { margin-top: 0; }
+        .top_right { align-self: stretch; }
+        .top_right > .card { flex: 1; }
         @media (max-width: 960px) { .topbar.top_card { grid-template-columns: minmax(0, 1fr); } }
         #AI_hulpje_dialog { display: block; }
         #AI_vraag { width: 100%; margin-top: 8px; }
@@ -868,6 +870,21 @@
                 </div>
             </div>
         </section>
+        <div class="ai_kolom">
+            <div id="AI_hulpje_dialog">
+                Stel hier je vraag over het model. Druk daarna op Enter.<br>
+                <input type="text" id="AI_vraag" value="" aria-label="Vraag aan de AI-hulp">
+            </div>
+            <div id="AIAntwoord">
+                <textarea id="AIresponse" rows="8" spellcheck="false" aria-label="Antwoord van de AI-hulp">Hallo, je kunt op de volgende manieren hulp krijgen bij het modelleren:
+    1. Uitleg over Modelregels of Startwaarden: Gebruik de knop Uitleg bij Modelregels of Startwaarden
+    2. Specifieke modelregel of startwaarde: Vul een specifiek regelnummer in en druk op enter
+    3. Stel een vraag in het tekstvak hierboven om elke andere vraag te stellen.
+
+    Het kan een paar seconden duren voordat het antwoord in deze textbox verschijnt.
+    Succes!</textarea>
+            </div>
+        </div>
     </div>
     <div class="top_right">
         <section class="card results area_graph" aria-label="Grafiek">
@@ -893,21 +910,6 @@
         </div>
         <div id="clickdata"></div>
     </section>
-    </div>
-    <div class="ai_kolom">
-        <div id="AI_hulpje_dialog">
-            Stel hier je vraag over het model. Druk daarna op Enter.<br>
-            <input type="text" id="AI_vraag" value="" aria-label="Vraag aan de AI-hulp">
-        </div>
-        <div id="AIAntwoord">
-            <textarea id="AIresponse" rows="8" spellcheck="false" aria-label="Antwoord van de AI-hulp">Hallo, je kunt op de volgende manieren hulp krijgen bij het modelleren:
-1. Uitleg over Modelregels of Startwaarden: Gebruik de knop Uitleg bij Modelregels of Startwaarden
-2. Specifieke modelregel of startwaarde: Vul een specifiek regelnummer in en druk op enter
-3. Stel een vraag in het tekstvak hierboven om elke andere vraag te stellen.
-
-Het kan een paar seconden duren voordat het antwoord in deze textbox verschijnt.
-Succes!</textarea>
-        </div>
     </div>
     </header>
 
