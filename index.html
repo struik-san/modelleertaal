@@ -794,7 +794,9 @@
         .top_right > .card { flex: 1; }
         @media (max-width: 960px) { .topbar.top_card { grid-template-columns: minmax(0, 1fr); } }
         #AI_hulpje_dialog { display: block; }
-        #AI_vraag { width: 100%; margin-top: 8px; }
+        #AI_vraag { width: 100%; margin-top: 8px; font: inherit; resize: none; overflow-y: hidden;
+                    border: 1px solid #9ca3af; border-radius: 6px; background: #fff; color: var(--text);
+                    padding: 6px 10px; min-height: 36px; max-height: 14em; line-height: 1.35; }
         #AIAntwoord { background: var(--kleur-ai); padding: 10px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
         #AIresponse { width: 100%; font: inherit; resize: vertical; }
         .uitleg_regel { font-weight: normal; font-size: 0.85rem; white-space: nowrap; }
@@ -889,7 +891,7 @@
         <div class="ai_kolom">
             <div id="AI_hulpje_dialog">
                 Stel hier je vraag over het model. Druk daarna op Enter. <em>Het hulpje weet niet wat jouw opdracht is en kent ook de antwoorden van de uitwerkingen niet. Stel dus de juiste vraag!</em><br>
-                <input type="text" id="AI_vraag" value="" aria-label="Vraag aan de AI-hulp">
+                <textarea id="AI_vraag" rows="1" spellcheck="false" aria-label="Vraag aan de AI-hulp"></textarea>
             </div>
             <div id="AIAntwoord">
                 <textarea id="AIresponse" rows="16" spellcheck="false" aria-label="Antwoord van de AI-hulp">Hallo, je kunt op de volgende manieren hulp krijgen bij het modelleren:
@@ -1076,6 +1078,22 @@
         $(document).ready(function() {
             // AIhelp: laad de AI-hulp (gebruikt m, active_url uit config.js)
             $.getScript('modelleer-AI.js');
+
+            // Vraagveld groeit mee met de tekst (Enter verstuurt, het veld krimpt daarna weer)
+            (function() {
+                var veld = $('#AI_vraag');
+                function pasAan() {
+                    var el = veld[0];
+                    el.style.height = 'auto';
+                    var h = el.scrollHeight + (el.offsetHeight - el.clientHeight);
+                    el.style.height = h + 'px';
+                    var max = parseFloat(getComputedStyle(el).maxHeight);
+                    el.style.overflowY = (isFinite(max) && h > max) ? 'auto' : 'hidden';
+                }
+                veld.on('input keyup', pasAan);
+                $(window).on('resize', pasAan);
+                pasAan();
+            })();
 
             // Grafiek beeldvullend (optie): klik op de grafiek; sluiten met knop Sluiten, Esc, en ook echt schermvullend waar de browser dat toestaat
             (function() {
