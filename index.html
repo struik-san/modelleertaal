@@ -1585,7 +1585,8 @@
         }
         .area_graph.vol .graph_wrap { flex: 1 1 auto; display: flex; flex-direction: column; }
         .area_graph.vol #graph { flex: 1 1 auto; height: auto; min-height: 300px; }
-        #clickdata { margin-top: 8px; }
+        #clickdata { margin-bottom: 8px; min-height: 62px; }
+        #clickdata .clickdata_hint { color: var(--muted); font-size: 0.85rem; padding-top: 20px; }
         /* Struiklab: geen eenheden met blokhaken, dus ook geen vinkje eenheden onder het diagram */
         #grafisch_eenheden_keuze { display: none; }
         /* Struiklab: geen Tekst + grafisch (config.js: grafisch_tonen) */
@@ -1781,6 +1782,7 @@
             </section>
 
             <section class="card results area_graph" aria-label="Grafiek">
+                <div id="clickdata" aria-live="polite" title="De waarden van alle variabelen in het punt waar je op klikte"></div>
                 <div class="graph_wrap">
                     <div id="graph" class="graph"></div>
                     <label class="axis_pick" id="y_pick" hidden title="Kies wat er op de verticale as staat">
@@ -1801,7 +1803,6 @@
                     <button id="graph_vol_sluit" type="button" title="Sluit de beeldvullende grafiek (Esc)">&#x2715; Sluiten</button>
                     <button id="download_png" type="button" class="small_action" hidden title="Sla deze grafiek op als plaatje (PNG), bijvoorbeeld voor een verslag">Download grafiek</button>
                 </div>
-                <div id="clickdata" aria-live="polite" title="De waarden van alle variabelen in het punt waar je op klikte"></div>
             </section>
 
             <section class="card results area_table" aria-label="Tabel">

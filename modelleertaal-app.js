@@ -3335,7 +3335,13 @@ ModelleertaalApp.prototype.show_clickdata = function() {
   // (a small table under the graph), as in the earlier version of Modelleren met hulpje
   var box = $(this.dom_clickdata);
   box.empty();
-  if (this.stepper || !this.read || !this.results_available() || !this.results[this.read.row]) return;
+  if (this.stepper || !this.results_available()) return;
+  if (!this.read || !this.results[this.read.row]) {
+    // a fixed place above the graph: the graph does not jump down at the first click
+    box.append($('<div>').addClass('clickdata_hint')
+      .text('Klik op een punt in de grafiek: hier zie je dan de waarden van alle variabelen.'));
+    return;
+  }
   var table = $('<table>').addClass('table');
   table.append($('<thead>').append(this.table_header(this.allVars)));
   table.append($('<tbody>').append(this.table_row(this.results, this.read.row)));

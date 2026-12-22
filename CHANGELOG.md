@@ -23,7 +23,8 @@
 - Nieuwe knop **1 iteratie** naast Stap: alle modelregels een keer uitvoeren (na een paar keer Stap: de rest van
   die iteratie). Nieuwe rij in de tabel en nieuw punt in de grafiek. Ook in de rondleiding.
 - Alleen de rondleiding voor leerlingen; de knop Rondleiding start die meteen (TONEN in rondleiding.js).
-- Klik op een punt van de grafiek toont weer de waarden van alle variabelen in een tabelletje onder de grafiek.
+- Klik op een punt van de grafiek toont weer de waarden van alle variabelen in een tabelletje boven de grafiek
+  (met een vaste plek, zodat de grafiek niet verspringt).
 
 ## [6.1.0-AI] (Struiklab)
 10 nov 2026
