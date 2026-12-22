@@ -1590,6 +1590,7 @@
         #grafisch_eenheden_keuze { display: none; }
         /* Struiklab: geen Tekst + grafisch (config.js: grafisch_tonen) */
         .view_switch { display: none; }
+        #ModelUitleg { background: var(--kleur-ai); border-color: #7fb3c8; font-weight: 600; }
         #clickdata:empty { display: none; }
         /* ===== AIhelp ===== */
         .card.top_card { background: var(--kleur-top); }
@@ -1673,6 +1674,7 @@
                     <input id="model_titel" class="model_title" type="text" maxlength="120" spellcheck="false"
                         placeholder="Naam van het model" aria-label="Titel van het model"
                         title="Klik om de titel te veranderen. De titel gaat mee in Deel link en is de naam van het bestand bij Bewaar.">
+                    <button id="ModelUitleg" type="button" title="Het hulpje legt uit wat de bedoeling van dit model is, en in grote lijnen de modelregels en startwaarden">Leg model uit</button>
                     <div class="view_switch" role="group" aria-label="Weergave van het model">
                         <button type="button" data-weergave="tekst" aria-pressed="true" title="Alleen de tekst van het model">Tekst</button>
                         <button type="button" data-weergave="grafisch" aria-pressed="false" title="Het model ook als diagram: toestanden, stromen en pijlen">Tekst + grafisch</button>
@@ -1767,9 +1769,10 @@
             </div>
             <div id="AIAntwoord">
                 <textarea id="AIresponse" rows="16" spellcheck="false" aria-label="Antwoord van de AI-hulp">Hallo, je kunt op de volgende manieren hulp krijgen bij het modelleren:
-    1. Uitleg over Modelregels of Startwaarden: Gebruik de knop Uitleg bij Modelregels of Startwaarden
-    2. Specifieke modelregel of startwaarde: Vul een specifiek regelnummer in en druk op enter
-    3. Stel een vraag in het tekstvak hierboven om elke andere vraag te stellen.
+    1. Wat doet dit model? Gebruik de knop Leg model uit naast de titel van het model
+    2. Uitleg over Modelregels of Startwaarden: Gebruik de knop Uitleg bij Modelregels of Startwaarden
+    3. Specifieke modelregel of startwaarde: Vul een specifiek regelnummer in en druk op enter
+    4. Stel een vraag in het tekstvak hierboven om elke andere vraag te stellen.
 
     Het kan een paar seconden duren voordat het antwoord in deze textbox verschijnt.
     Succes!</textarea>

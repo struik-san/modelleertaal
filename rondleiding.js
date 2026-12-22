@@ -72,9 +72,11 @@ var RONDLEIDINGEN = {
                 doel: '.area_ai',
                 titel: 'Vraag het hulpje',
                 tekst: 'Kom je er niet uit? Het <b>hulpje</b> kijkt mee naar jouw modelregels en startwaarden. ' +
-                    'Druk op <b>Uitleg</b> bij de modelregels of de startwaarden, of vul een regelnummer in ' +
-                    'voor uitleg over die ene regel. Je kunt ook zelf een vraag typen. Het hulpje kent jouw ' +
-                    'opdracht niet: zeg dus precies wat je wilt weten.'
+                    'Begin met <b>Leg model uit</b> (naast de titel van het model): dan hoor je wat de ' +
+                    'bedoeling van het model is, en in grote lijnen wat de regels en startwaarden doen. ' +
+                    'Wil je meer details, druk dan op <b>Uitleg</b> bij de modelregels of de startwaarden, ' +
+                    'of vul een regelnummer in voor uitleg over die ene regel. Je kunt ook zelf een vraag ' +
+                    'typen. Het hulpje kent jouw opdracht niet: zeg dus precies wat je wilt weten.'
             }
         ]
     },

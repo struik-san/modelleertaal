@@ -17,6 +17,9 @@
 - Tekst + grafisch verborgen (config.js: grafisch_tonen = false); het model is altijd alleen tekst.
 - Rondleiding aangepast: soorten modellen (Stanislas, examens, basismodellen, modules), geen Deel link en
   geen grafisch model meer; nieuwe stappen over het hulpje, modellen voor je klas (?teacher=1) en downloads.
+- Nieuwe knop **Leg model uit** naast de titel van het model: het hulpje legt de bedoeling van het model uit en
+  in grote lijnen de modelregels en startwaarden (als vrije vraag, zie MODEL_UITLEG_VRAAG in modelleer-AI.js).
+  Ook in de rondleiding en in de welkomsttekst van het hulpje.
 - Klik op een punt van de grafiek toont weer de waarden van alle variabelen in een tabelletje onder de grafiek.
 
 ## [6.1.0-AI] (Struiklab)

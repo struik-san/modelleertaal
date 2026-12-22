@@ -1,9 +1,9 @@
-function AddAIAntwoord(vraagaanAI, inputtext) {     // Add text to AI textarea
+function AddAIAntwoord(vraagaanAI, inputtext, kop) {     // Add text to AI textarea (kop: optional header text)
         // Get the current content of the textarea
         var currentContent = $("#AIresponse").val();
 
         // Create the header line
-        var headerLine = "**********" + " UITLEG OVER " + vraagaanAI + " ***********\n";
+        var headerLine = "**********" + " UITLEG OVER " + (kop || vraagaanAI) + " ***********\n";
 
         // Combine the header line, new input text, and the current content
         var newContent = headerLine + inputtext + "\n\n" + currentContent;
@@ -25,7 +25,7 @@ let lastRequestTime = 0;
 // Throttle time in milliseconds (20 seconds = 20000 milliseconds)
 const THROTTLE_TIME = 20000;
 
-function RequestAIuitleg(uitleg, isVrijeVraag = false) {
+function RequestAIuitleg(uitleg, isVrijeVraag = false, kop) {
     const currentTime = Date.now();
     
     // Check if enough time has passed since the last request
@@ -83,7 +83,7 @@ function RequestAIuitleg(uitleg, isVrijeVraag = false) {
 
         // Update the textarea and add the actual AI output
         $("#AIresponse").val(newContent);
-    AddAIAntwoord(uitleg, data.AIoutput);
+    AddAIAntwoord(uitleg, data.AIoutput, kop);
     })
     .catch(error => {
         console.error("Error:", error);
@@ -91,6 +91,19 @@ function RequestAIuitleg(uitleg, isVrijeVraag = false) {
     });
 
 }
+
+// Knop "Leg model uit" (naast de titel van het model): de bedoeling van het model en in grote lijnen
+// de modelregels en startwaarden. Gaat als vrije vraag naar het hulpje, met deze opdracht:
+var MODEL_UITLEG_VRAAG =
+    "Leg in eenvoudige taal uit wat de bedoeling van dit model is: wat wordt er gemodelleerd en " +
+    "welke natuurkunde zit erachter? Beschrijf daarna in grote lijnen wat de modelregels en de " +
+    "startwaarden doen, zonder elke regel apart te bespreken. Sluit af met de tip: wil je meer weten " +
+    "over de modelregels of de startwaarden, druk dan op de knop Uitleg bij Modelregels of " +
+    "Startwaarden, of vul daar een regelnummer in.";
+
+$("#ModelUitleg").click(function() {
+    RequestAIuitleg(MODEL_UITLEG_VRAAG, true, "HET MODEL");
+});
 
 $("#ModelregelsUitleg").click(function() {   // uitleg over modelregels
     
