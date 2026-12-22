@@ -26,6 +26,8 @@
 - Klik op een punt van de grafiek toont weer de waarden van alle variabelen in een tabelletje boven de grafiek
   (met een vaste plek, zodat de grafiek niet verspringt).
 - Knop **Wissel met grafiek** in het vak van het hulpje: grafiek en hulpje wisselen van plek (onthouden in de browser).
+- Hulpje: geen "Even geduld" meer onderaan; de kop UITLEG OVER ... staat meteen bovenaan en het antwoord komt
+  eronder zodra het binnen is. Ook de melding "wacht met een nieuwe vraag" en een fout staan bovenaan (geen pop-up meer).
 
 ## [6.1.0-AI] (Struiklab)
 10 nov 2026
