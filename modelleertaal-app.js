@@ -205,6 +205,11 @@ function ModelleertaalApp(params) {
     self.step();
   });
 
+  // Struiklab: 1 iteratie = alle modelregels een keer (de rest van de iteratie na een paar keer Stap)
+  $('#een_iteratie').click(function() {
+    self.iterate_once();
+  });
+
   $(this.dom_nbox).on('keydown', function(event) {
     if (event.key == 'Enter') {
       event.preventDefault();
@@ -2603,6 +2608,43 @@ ModelleertaalApp.prototype.step = function() {
     return false;
   }
   if (step) this.show_step(step);
+  return true;
+};
+
+
+ModelleertaalApp.prototype.iterate_once = function() {
+  // Struiklab: one whole iteration (all modelregels once), shown like Stap: the table and the graph
+  // so far, the new row marked. After a few clicks on Stap: the rest of that iteration.
+  if (!this.stepper || this.stepper.finished) {
+    if (!this.start_stepping()) return false;
+  }
+  var step, last = null;
+  try {
+    while ((step = this.stepper.step())) {
+      last = step;
+      if (step.end_of_iteration) break;
+    }
+  } catch (err) {
+    this.end_stepping();
+    this.show_error(err);
+    return false;
+  }
+  if (!last) return true;
+  this.remove_highlight_trace();
+  $(this.dom_step_line).text('iteratie ' + last.iteration + ': alle modelregels zijn een keer uitgevoerd' +
+    (this.stepper.stopped ? ' (het model is gestopt)' : '') + '.').prop('hidden', false);
+  this.step_mark = {row: last.iteration, column: -1};
+  this.print_table();
+  this.plot_steps();
+  var status;
+  if (last.finished && this.stepper.stopped) {
+    status = "1 iteratie: het model is gestopt in iteratie " + last.iteration + ". Druk op 1 iteratie om opnieuw te beginnen.";
+  } else if (last.finished) {
+    status = "1 iteratie: alle " + last.iteration + " iteraties zijn gedaan. Druk op 1 iteratie om opnieuw te beginnen.";
+  } else {
+    status = "1 iteratie: iteratie " + last.iteration + " is klaar. Druk nog eens voor de volgende iteratie, of op Stap voor regel voor regel.";
+  }
+  this.print_status(status);
   return true;
 };
 

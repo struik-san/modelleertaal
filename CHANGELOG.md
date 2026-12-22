@@ -20,6 +20,9 @@
 - Nieuwe knop **Leg model uit** naast de titel van het model: het hulpje legt de bedoeling van het model uit en
   in grote lijnen de modelregels en startwaarden (als vrije vraag, zie MODEL_UITLEG_VRAAG in modelleer-AI.js).
   Ook in de rondleiding en in de welkomsttekst van het hulpje.
+- Nieuwe knop **1 iteratie** naast Stap: alle modelregels een keer uitvoeren (na een paar keer Stap: de rest van
+  die iteratie). Nieuwe rij in de tabel en nieuw punt in de grafiek. Ook in de rondleiding.
+- Alleen de rondleiding voor leerlingen; de knop Rondleiding start die meteen (TONEN in rondleiding.js).
 - Klik op een punt van de grafiek toont weer de waarden van alle variabelen in een tabelletje onder de grafiek.
 
 ## [6.1.0-AI] (Struiklab)

@@ -21,6 +21,10 @@
 
 var GEZIEN_KEY = 'modelleertaal_rondleiding_gezien';
 
+// Struiklab: alleen de rondleiding voor leerlingen tonen (die voor docenten blijft in de code staan).
+// Is er maar een, dan start de knop hem meteen, zonder keuzemenu.
+var TONEN = ['leerling'];
+
 var DIDACTIEK = '<a href="https://github.com/tomkooij/modelleertaal/blob/master/DIDACTIEK.md" ' +
     'target="_blank" rel="noopener">DIDACTIEK.md</a>';
 
@@ -56,7 +60,10 @@ var RONDLEIDINGEN = {
                 tekst: '<b>Run</b> (of Ctrl+Enter) rekent het model door. Naast het aantal iteraties zie je ' +
                     'hoe lang het model loopt. Snap je niet wat er gebeurt? Met <b>Stap</b> reken je regel ' +
                     'voor regel, met de getallen ingevuld: ' +
-                    '<code>v = v + a*dt &rarr; v = 0,981 + 9,78 &times; 0,1</code>.'
+                    '<code>v = v + a*dt &rarr; v = 0,981 + 9,78 &times; 0,1</code>. ' +
+                    'Met <b>1 iteratie</b> worden alle modelregels een keer uitgevoerd: je ziet in de tabel ' +
+                    'een nieuwe rij en in de grafiek een nieuw punt. Zo zie je hoe het model stap voor stap ' +
+                    'de grafiek opbouwt.'
             },
             {
                 doel: '.area_graph',
@@ -273,16 +280,18 @@ Rondleiding.prototype.knop = function(selector) {
     // the menu: one choice per tour
     var $menu = $('<div class="tour_menu" id="rondleiding_menu" role="menu" hidden>');
     $.each(RONDLEIDINGEN, function(id, r) {
+        if (TONEN.indexOf(id) == -1) return;
         $('<button type="button" role="menuitem">').attr('data-rondleiding', id)
             .append($('<b>').text(r.naam), $('<span>').text(r.uitleg))
             .appendTo($menu);
     });
     $menu.insertAfter($knop);
-    $knop.attr({'aria-haspopup': 'menu', 'aria-controls': 'rondleiding_menu'});
+    if (TONEN.length > 1) $knop.attr({'aria-haspopup': 'menu', 'aria-controls': 'rondleiding_menu'});
     this.$menu = $menu;
 
     $knop.on('click', function() {
         if (self.index >= 0) self.stop();
+        else if (TONEN.length == 1) self.start(TONEN[0]);
         else if ($menu.prop('hidden')) self.open_menu();
         else self.sluit_menu();
     });
