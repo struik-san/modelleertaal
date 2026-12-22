@@ -62,12 +62,15 @@ function RequestAIuitleg(uitleg, isVrijeVraag = false, kop) {
     startWaarden = m.startwaarden_editor.getValue();
     iteraties = NBox.value;
     chatID = m.chatID;  // chatID zorgt ervoor dat berichten niet door elkaar lopen
+    // Struiklab: de titel van het model (zoals boven de modelregels staat) gaat mee als 'modeltitel'
+    var modelTitel = $.trim($("#model_titel").val() || m.model_title || "");
     
     console.log("ChatID:", chatID);
     console.log("Modelregels:", modelRegels);
     console.log("Iteraties:", iteraties);
     console.log("Startwaarden:", startWaarden);
     console.log("Nadruk bij uitleg:", uitleg);
+    console.log("Modeltitel:", modelTitel);
 
     // Struiklab: meteen de kop bovenaan; het antwoord komt eronder zodra het binnen is
     ZetAIKop(uitleg, kop);
@@ -77,7 +80,7 @@ function RequestAIuitleg(uitleg, isVrijeVraag = false, kop) {
         headers: { "Content-type": "application/json; charset=UTF-8" },
         body: JSON.stringify({ chatID: chatID, title: "Request uitleg", 
                                 modelregels: modelRegels, startwaarden: startWaarden,
-                                iteraties: iteraties, uitleg: uitleg, 
+                                iteraties: iteraties, uitleg: uitleg, modeltitel: modelTitel,
                                 isVrijeVraag: isVrijeVraag })
     })
     .then(response => {
