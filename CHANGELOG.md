@@ -9,10 +9,14 @@
 - Kleuren, logo, koffieknop en "Powered by" overgezet op Toms nieuwe pagina. Goatcounter weer verwijderd. Cache-busting ?v=3.
 - Grafiek beeldvullend: nu met de knop Beeldvullend onder de grafiek (klik in de grafiek is voor Toms aflezen en inzoomen).
   Eigen markering van de tabelrij vervallen: Tom doet dat nu zelf.
-- Modellen: groepen Struiklab (eigen lesmodellen), Docent modellen (alleen met ?teacher=1), daarna Toms verzamelingen.
+- Modellen: groepen Stanislas (eigen lesmodellen), Docent modellen (alleen met ?teacher=1), daarna Toms verzamelingen.
   update_models_js.py van Tom met de mappen examens/ en docent/; Toms nieuwe examens staan in modellen/examens/. modellen/leeg.xml terug voor Toms knop Nieuw.
 - Eenheden met blokhaken ('[m/s]) niet in de grafiek, de tabel, de downloads en bij × dt (config.js: eenheden_tonen = false);
   ook uit de rondleiding gehaald. Het vinkje eenheden onder het diagram is weg (eenheden blijven daar uit).
+- Groep Struiklab heet in het modelmenu nu Stanislas.
+- Tekst + grafisch verborgen (config.js: grafisch_tonen = false); het model is altijd alleen tekst.
+- Rondleiding aangepast: soorten modellen (Stanislas, examens, basismodellen, modules), geen Deel link en
+  geen grafisch model meer; nieuwe stappen over het hulpje, modellen voor je klas (?teacher=1) en downloads.
 - Klik op een punt van de grafiek toont weer de waarden van alle variabelen in een tabelletje onder de grafiek.
 
 ## [6.1.0-AI] (Struiklab)

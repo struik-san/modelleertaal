@@ -2,9 +2,10 @@
     rondleiding.js
 
     Twee korte rondleidingen, elk in vijf stappen:
-    - voor leerlingen: de basis (model kiezen, modelregels, Run en Stap, grafieken, diagram)
-    - voor docenten: wat een docent extra kan (opdracht, Deel link, runs vergelijken in de klas,
-      het diagram als invoer, het diagram uit het tekstmodel)
+    - voor leerlingen: de basis (model kiezen, modelregels, Run en Stap, grafieken, het hulpje)
+    - voor docenten: wat een docent extra kan (opdracht, modellen voor de klas, runs vergelijken
+      in de klas, het hulpje, grafieken voor lesmateriaal)
+    Struiklab (Modelleren met hulpje): zonder grafisch model en zonder Deel link.
     Start nooit vanzelf: alleen met de knop Rondleiding bovenaan, die een keuzemenu opent.
     Bij een paar stappen doet de rondleiding het voor (zie DEMOS).
     Tot iemand de rondleiding een keer geopend heeft, staat er een kleine stip op de knop.
@@ -22,8 +23,6 @@ var GEZIEN_KEY = 'modelleertaal_rondleiding_gezien';
 
 var DIDACTIEK = '<a href="https://github.com/tomkooij/modelleertaal/blob/master/DIDACTIEK.md" ' +
     'target="_blank" rel="noopener">DIDACTIEK.md</a>';
-var README = '<a href="https://github.com/tomkooij/modelleertaal#de-webapp-in-je-eigen-website-gebruiken" ' +
-    'target="_blank" rel="noopener">README</a>';
 
 // De rondleidingen. 'doel' is de selector van wat oplicht; 'voor' zet de pagina klaar
 // (zie zet_klaar). In node (tests) worden alleen de teksten gebruikt.
@@ -37,8 +36,10 @@ var RONDLEIDINGEN = {
             {
                 doel: '.model_select',
                 titel: 'Kies een model',
-                tekst: 'Kies eerst een verzameling (de examens of je module), dan het model van je opgave. ' +
-                    'Heb je van je docent een link gekregen, dan staat het model al klaar. ' +
+                tekst: 'Er zijn verschillende soorten modellen. Kies eerst een verzameling: ' +
+                    '<b>Stanislas</b> (de modellen van je eigen lessen), de <b>examens</b>, de ' +
+                    '<b>basismodellen</b> of een module zoals <b>C2 Energie en arbeid</b>. ' +
+                    'Kies dan het model. Je docent zegt welk model je onder Stanislas moet kiezen. ' +
                     'Staat er een opdracht bij, dan zie je die boven het model.'
             },
             {
@@ -68,22 +69,19 @@ var RONDLEIDINGEN = {
                     'Alle waarden staan in de tabel.'
             },
             {
-                doel: '.area_model',
-                titel: 'Tekst + grafisch',
-                demo: 'kies_symbool',
-                voor: 'grafisch',
-                tekst: 'Met <b>Tekst + grafisch</b> zie je je model als diagram, zoals in het examen: ' +
-                    'toestandsvariabelen, stromen en pijlen voor &ldquo;hangt af van&rdquo;. ' +
-                    'Klik op een symbool en de regels ervan lichten op in de tekst. ' +
-                    'Je kunt het model ook in het diagram bouwen met de knoppen erboven.'
+                doel: '.area_ai',
+                titel: 'Vraag het hulpje',
+                tekst: 'Kom je er niet uit? Het <b>hulpje</b> kijkt mee naar jouw modelregels en startwaarden. ' +
+                    'Druk op <b>Uitleg</b> bij de modelregels of de startwaarden, of vul een regelnummer in ' +
+                    'voor uitleg over die ene regel. Je kunt ook zelf een vraag typen. Het hulpje kent jouw ' +
+                    'opdracht niet: zeg dus precies wat je wilt weten.'
             }
         ]
     },
     docent: {
         naam: 'Voor docenten',
-        uitleg: 'Opdrachten maken en delen, demonstreren in de klas, het grafische model',
-        einde: 'Waarom de webapp zo werkt, staat in ' + DIDACTIEK + '. ' +
-            'De webapp met je eigen modellen op je eigen website: zie de ' + README + '. ' +
+        uitleg: 'Opdrachten maken, modellen voor je klas, demonstreren in de klas, het hulpje',
+        einde: 'Waarom de webapp zo werkt, staat in ' + DIDACTIEK + ' (van Tom Kooij). ' +
             'De basis zie je in de rondleiding <b>Voor leerlingen</b>.',
         stappen: [
             {
@@ -91,16 +89,16 @@ var RONDLEIDINGEN = {
                 titel: 'Een opdracht bij het model',
                 voor: 'opties',
                 tekst: 'Schrijf hier (in <b>Meer opties</b>) een opdracht bij het model, bijvoorbeeld ' +
-                    '&ldquo;vul de puntjes in en bepaal de eindsnelheid&rdquo;. Je leerlingen zien die ' +
-                    'boven het model. Tip: kies een examenmodel, vervang een regel door puntjes en schrijf ' +
-                    'de vraag erbij.'
+                    '&ldquo;vul de puntjes in en bepaal de eindsnelheid&rdquo;. Met <b>Bewaar</b> gaat de ' +
+                    'opdracht mee in het bestand; je leerlingen zien hem boven het model. Tip: kies een ' +
+                    'examenmodel, vervang een regel door puntjes en schrijf de vraag erbij.'
             },
             {
-                doel: '#permalink',
-                titel: 'Deel link',
-                tekst: '<b>Deel link</b> kopieert een link met het model zoals het nu is: met jouw wijzigingen, ' +
-                    'de titel en de opdracht. Zet hem in je ELO of lesbrief. Leerlingen hoeven niets te ' +
-                    'installeren en hebben geen account nodig; het werkt ook op een telefoon.'
+                doel: '.model_select',
+                titel: 'Modellen voor je klas',
+                tekst: 'Zet je eigen modellen in de verzameling <b>Stanislas</b> en noem in de les welk model ' +
+                    'je leerlingen moeten kiezen. De verzameling <b>Docent modellen</b>, met de uitwerkingen, ' +
+                    'zie je alleen in de docentmodus: open de pagina met <code>?teacher=1</code> achter het adres.'
             },
             {
                 doel: '.area_graph',
@@ -112,26 +110,19 @@ var RONDLEIDINGEN = {
                     'als referentie terwijl je verder probeert.'
             },
             {
-                doel: '#grafisch_model',
-                titel: 'Het diagram is ook invoer',
-                demo: 'formulier',
-                voor: 'grafisch',
-                tekst: 'Tekst en diagram zijn gekoppeld. Klik op een symbool: de regels ervan lichten op in de ' +
-                    'tekst, en in het formulier verander je de naam of de formule. Met de knoppen erboven voeg ' +
-                    'je grootheden en voorwaarden toe; een stroom voeg je toe bij een gekozen toestandsvariabele. ' +
-                    'Elke wijziging is een kleine wijziging in de tekst: de tekst blijft het model, net als in ' +
-                    'het examen. Namen kies je met een klik, dus zonder typefouten.'
+                doel: '.area_ai',
+                titel: 'Wat het hulpje weet',
+                tekst: 'Het hulpje krijgt de modelregels, de startwaarden en het aantal iteraties van de leerling, ' +
+                    'niet de opdracht en niet de uitwerking. Het legt dus uit wat er staat; het geeft niet ' +
+                    'het antwoord van de opgave. Bespreek in de klas hoe je een goede vraag stelt.'
             },
             {
-                doel: '.area_model',
-                titel: 'Het diagram komt uit de tekst',
-                demo: 'cursor',
-                voor: 'grafisch',
-                tekst: 'Het diagram wordt vanzelf getekend uit het tekstmodel, terwijl je typt; Run is niet nodig. ' +
-                    'Zo laat je bij elk examenmodel het grafische model zien. Zet de cursor in een regel en het ' +
-                    'symbool licht op. Onder het diagram zet je <b>formules</b> bij de symbolen ' +
-                    'en kies je de stijl <b>Examen</b> of <b>Kleur</b>; <b>Herkende elementen</b> laat zien hoe ' +
-                    'elke regel herkend is.'
+                doel: '#meer_opties',
+                titel: 'Grafieken voor je lesmateriaal',
+                voor: 'opties',
+                tekst: 'Onder <b>Meer opties</b> stel je het aantal significante cijfers in de tabel in, en ' +
+                    'download je de grafiek als SVG of als PGFPlot voor LaTeX, op millimeterpapier. ' +
+                    'Handig voor een toets of een uitwerking.'
             }
         ]
     }

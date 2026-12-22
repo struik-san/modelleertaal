@@ -19,7 +19,7 @@ MODELS_JS = "models.js"
 
 # submap -> groep (eerste keuzelijst in de webapp)
 GROEP_VAN_MAP = {
-    "": "Struiklab",
+    "": "Stanislas",
     "examens": "Examens vwo",
     "docent": "Docent modellen",
     "b1": "B1 Trillingen en golven",

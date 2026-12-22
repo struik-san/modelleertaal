@@ -1156,6 +1156,9 @@ ModelleertaalApp.prototype.set_grafisch_formules = function(on, save) {
 ModelleertaalApp.prototype.set_weergave = function(weergave, save) {
   // 'tekst': only the text. 'grafisch': the diagram above the text, in the same card.
   var self = this;
+  // Struiklab: with grafisch_tonen = false (config.js) the model is always text only,
+  // also when saved work or a link asks for the diagram
+  if (typeof window !== 'undefined' && window.grafisch_tonen === false) weergave = 'tekst';
   this.weergave = (weergave == 'grafisch') ? 'grafisch' : 'tekst';
   $(this.dom_view_switch).find('button').each(function() {
     $(this).attr('aria-pressed', String($(this).attr('data-weergave') == self.weergave));
