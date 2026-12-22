@@ -1585,6 +1585,8 @@
         }
         .area_graph.vol .graph_wrap { flex: 1 1 auto; display: flex; flex-direction: column; }
         .area_graph.vol #graph { flex: 1 1 auto; height: auto; min-height: 300px; }
+        #clickdata { margin-top: 8px; }
+        #clickdata:empty { display: none; }
         /* ===== AIhelp ===== */
         .card.top_card { background: var(--kleur-top); }
         .card.runbar { background: var(--kleur-run); }
@@ -1791,6 +1793,7 @@
                     <button id="graph_vol_sluit" type="button" title="Sluit de beeldvullende grafiek (Esc)">&#x2715; Sluiten</button>
                     <button id="download_png" type="button" class="small_action" hidden title="Sla deze grafiek op als plaatje (PNG), bijvoorbeeld voor een verslag">Download grafiek</button>
                 </div>
+                <div id="clickdata" aria-live="polite" title="De waarden van alle variabelen in het punt waar je op klikte"></div>
             </section>
 
             <section class="card results area_table" aria-label="Tabel">

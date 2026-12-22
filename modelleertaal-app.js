@@ -87,6 +87,7 @@ function ModelleertaalApp(params) {
   this.dom_download_png = "#download_png";
   this.dom_precision = "#precision";
   this.dom_max_rows = "#max_rows";
+  this.dom_clickdata = "#clickdata";   // Struiklab: values of all variables at the clicked point
   this.dom_x_var = "#x_var";
   this.dom_y_var = "#y_var";
   this.dom_y_checks = "#y_checks";
@@ -1063,7 +1064,8 @@ ModelleertaalApp.prototype.update_endtime_hint = function(model_changed) {
     text = '× dt = ' + Number((Math.round(N) * this.hint_dt).toPrecision(this.precision));
     // with the unit of dt, if the model has one: × dt = 50 s
     var text_now = this.current_text();
-    var unit = eenheden.units(text_now.startwaarden, text_now.modelregels).dt;
+    var unit = (typeof window !== 'undefined' && window.eenheden_tonen === false) ? '' :
+      eenheden.units(text_now.startwaarden, text_now.modelregels).dt;
     if (unit) text += ' ' + unit;
   }
   $(this.dom_endtime_hint).text(text);
@@ -2608,7 +2610,7 @@ ModelleertaalApp.prototype.start_stepping = function() {
   this.remove_highlight_error();
   this.clear_message();
   this.read_model();
-  this.units = eenheden.derive(this.model.startwaarden, this.model.modelregels).units;
+  this.units = this.derive_units();
   try {
     // check the model (and find the columns of the table) without computing an iteration
     var evaluator = new evaluator_js.ModelregelsEvaluator(this.model, this.debug);
@@ -2731,7 +2733,7 @@ ModelleertaalApp.prototype.setup_run = function() {
   this.clear_message();
 
   this.read_model();
-  this.units = eenheden.derive(this.model.startwaarden, this.model.modelregels).units;
+  this.units = this.derive_units();
 
   try {
     this.evaluator = new evaluator_js.ModelregelsEvaluator(this.model, this.debug);
@@ -3276,7 +3278,29 @@ ModelleertaalApp.prototype.do_plot = function() {
   if (read_text) read_text = read_text.concat(this.tangent_text());
   this.show_read_label(read_text);
   this.select_thumbnail();
+  this.show_clickdata();
 }; // do_plot
+
+
+ModelleertaalApp.prototype.show_clickdata = function() {
+  // Struiklab: a click on a point of the graph shows the values of all variables at that point
+  // (a small table under the graph), as in the earlier version of Modelleren met hulpje
+  var box = $(this.dom_clickdata);
+  box.empty();
+  if (this.stepper || !this.read || !this.results_available() || !this.results[this.read.row]) return;
+  var table = $('<table>').addClass('table');
+  table.append($('<thead>').append(this.table_header(this.allVars)));
+  table.append($('<tbody>').append(this.table_row(this.results, this.read.row)));
+  box.append($('<div>').addClass('table_scroll').append(table));
+};
+
+
+ModelleertaalApp.prototype.derive_units = function() {
+  // Struiklab: units in square brackets ('[m/s]) are not shown in the graph and the table
+  // when config.js has eenheden_tonen = false
+  if (typeof window !== 'undefined' && window.eenheden_tonen === false) return {};
+  return eenheden.derive(this.model.startwaarden, this.model.modelregels).units;
+};
 
 
 //

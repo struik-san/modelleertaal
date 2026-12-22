@@ -45,8 +45,7 @@ var RONDLEIDINGEN = {
                 doel: '.editors',
                 titel: 'Modelregels en startwaarden',
                 tekst: 'Rechts de <b>startwaarden</b>: zo begint het model. Links de <b>modelregels</b>: ' +
-                    'die worden elke stap opnieuw uitgerekend. Een eenheid zet je erachter: ' +
-                    '<code>v = 0 \'[m/s]</code>. Onder <b>Functies</b> staat wat je kunt gebruiken, zoals ' +
+                    'die worden elke stap opnieuw uitgerekend. Onder <b>Functies</b> staat wat je kunt gebruiken, zoals ' +
                     '<code>sqrt</code> en <code>sin</code>. Een fout staat in het Nederlands boven het model.'
             },
             {
@@ -130,7 +129,7 @@ var RONDLEIDINGEN = {
                 voor: 'grafisch',
                 tekst: 'Het diagram wordt vanzelf getekend uit het tekstmodel, terwijl je typt; Run is niet nodig. ' +
                     'Zo laat je bij elk examenmodel het grafische model zien. Zet de cursor in een regel en het ' +
-                    'symbool licht op. Onder het diagram zet je <b>formules</b> en <b>eenheden</b> bij de symbolen ' +
+                    'symbool licht op. Onder het diagram zet je <b>formules</b> bij de symbolen ' +
                     'en kies je de stijl <b>Examen</b> of <b>Kleur</b>; <b>Herkende elementen</b> laat zien hoe ' +
                     'elke regel herkend is.'
             }

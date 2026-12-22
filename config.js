@@ -5,7 +5,11 @@
 var config_js_loaded = true;
 
 
-var N_default = 1500;		// default waarde voor N (aantal iteraties)
+var N_default = 1500;
+
+// Struiklab: eenheden met blokhaken (v = 0 '[m/s]) niet tonen in de grafiek, de tabel en de downloads.
+// Zet op true om Toms eenheden weer te tonen.
+var eenheden_tonen = false;		// default waarde voor N (aantal iteraties)
 
 var urls = {
     test: 'aHR0cHM6Ly9uYWNodGplLnN0cnVpa2xhYi5ubC93ZWJob29rLXRlc3QvZThmNWNlY2EtYWU2Yy00MmQwLTllMTQtMjQ3NzYwMjM1MmUx',
