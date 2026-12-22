@@ -1,14 +1,26 @@
-function AddAIAntwoord(vraagaanAI, inputtext) {     // Add text to AI textarea
-        // Get the current content of the textarea
+function AIkop(vraagaanAI, kop) {     // the header line above an answer
+    return "**********" + " UITLEG OVER " + (kop || vraagaanAI) + " ***********\n";
+}
+
+function ZetAIKop(vraagaanAI, kop) {     // Struiklab: show the header at once, at the top
+    var headerLine = AIkop(vraagaanAI, kop);
+    $("#AIresponse").val(headerLine + "\n" + $("#AIresponse").val());
+    $("#AIresponse").scrollTop(0);
+    return headerLine;
+}
+
+function AddAIAntwoord(vraagaanAI, inputtext, kop) {     // Add the answer under its header (kop: optional header text)
+        var headerLine = AIkop(vraagaanAI, kop);
         var currentContent = $("#AIresponse").val();
-
-        // Create the header line
-        var headerLine = "**********" + " UITLEG OVER " + vraagaanAI + " ***********\n";
-
-        // Combine the header line, new input text, and the current content
-        var newContent = headerLine + inputtext + "\n\n" + currentContent;
-
-        // Set the new content of the textarea
+        var i = currentContent.indexOf(headerLine);
+        var newContent;
+        if (i >= 0) {
+            // the newest header with this text: the answer goes right below it
+            newContent = currentContent.slice(0, i + headerLine.length) + inputtext + "\n" +
+                         currentContent.slice(i + headerLine.length);
+        } else {
+            newContent = headerLine + inputtext + "\n\n" + currentContent;
+        }
         $("#AIresponse").val(newContent);
 
         // Scroll to the top of the textarea
@@ -25,15 +37,15 @@ let lastRequestTime = 0;
 // Throttle time in milliseconds (20 seconds = 20000 milliseconds)
 const THROTTLE_TIME = 20000;
 
-function RequestAIuitleg(uitleg, isVrijeVraag = false) {
+function RequestAIuitleg(uitleg, isVrijeVraag = false, kop) {
     const currentTime = Date.now();
     
     // Check if enough time has passed since the last request
     if (currentTime - lastRequestTime < THROTTLE_TIME) {
         const remainingTime = Math.ceil((THROTTLE_TIME - (currentTime - lastRequestTime)) / 1000);
         console.warn(`RequestAIuitleg is throttled. Please wait ${remainingTime} seconds before making another request.`);
-        $("#AIresponse").val($("#AIresponse").val() +'\nWacht alsjeblieft even met een nieuwe vraag...\n');
-        $("#AIresponse").scrollTop($("#AIresponse")[0].scrollHeight); // Scroll to bottom
+        $("#AIresponse").val('Wacht alsjeblieft nog ' + remainingTime + ' seconden met een nieuwe vraag...\n\n' + $("#AIresponse").val());
+        $("#AIresponse").scrollTop(0); // Struiklab: bovenaan, zodat de leerling het ziet
         return; // Exit the function without making the request
     }
     
@@ -50,23 +62,25 @@ function RequestAIuitleg(uitleg, isVrijeVraag = false) {
     startWaarden = m.startwaarden_editor.getValue();
     iteraties = NBox.value;
     chatID = m.chatID;  // chatID zorgt ervoor dat berichten niet door elkaar lopen
+    // Struiklab: de titel van het model (zoals boven de modelregels staat) gaat mee als 'modeltitel'
+    var modelTitel = $.trim($("#model_titel").val() || m.model_title || "");
     
     console.log("ChatID:", chatID);
     console.log("Modelregels:", modelRegels);
     console.log("Iteraties:", iteraties);
     console.log("Startwaarden:", startWaarden);
     console.log("Nadruk bij uitleg:", uitleg);
+    console.log("Modeltitel:", modelTitel);
 
-    let geduldString = "\nEven geduld!!!";
-    $("#AIresponse").val($("#AIresponse").val() + geduldString);
-    $("#AIresponse").scrollTop($("#AIresponse")[0].scrollHeight); // Scroll to bottom
+    // Struiklab: meteen de kop bovenaan; het antwoord komt eronder zodra het binnen is
+    ZetAIKop(uitleg, kop);
 
     fetch(active_url, { 
         method: "POST",
         headers: { "Content-type": "application/json; charset=UTF-8" },
         body: JSON.stringify({ chatID: chatID, title: "Request uitleg", 
                                 modelregels: modelRegels, startwaarden: startWaarden,
-                                iteraties: iteraties, uitleg: uitleg, 
+                                iteraties: iteraties, uitleg: uitleg, modeltitel: modelTitel,
                                 isVrijeVraag: isVrijeVraag })
     })
     .then(response => {
@@ -77,20 +91,27 @@ function RequestAIuitleg(uitleg, isVrijeVraag = false) {
     })
     .then(data => {
         console.log("Successfully sent AI uitleg request:", data);
-        // Remove all occurrences of "Even geduld!!!"
-        let currentContent = $("#AIresponse").val();
-        let newContent = currentContent.replace(new RegExp(geduldString, "g"), ""); // Use a global regex to remove all occurrences
-
-        // Update the textarea and add the actual AI output
-        $("#AIresponse").val(newContent);
-    AddAIAntwoord(uitleg, data.AIoutput);
+        AddAIAntwoord(uitleg, data.AIoutput, kop);
     })
     .catch(error => {
         console.error("Error:", error);
-        alert("Error sending AI uitleg request. See console for details.");
+        AddAIAntwoord(uitleg, "Het hulpje gaf geen antwoord. Probeer het over een minuut nog eens.", kop);
     });
 
 }
+
+// Knop "Leg model uit" (naast de titel van het model): de bedoeling van het model en in grote lijnen
+// de modelregels en startwaarden. Gaat als vrije vraag naar het hulpje, met deze opdracht:
+var MODEL_UITLEG_VRAAG =
+    "Leg in eenvoudige taal uit wat de bedoeling van dit model is: wat wordt er gemodelleerd en " +
+    "welke natuurkunde zit erachter? Beschrijf daarna in grote lijnen wat de modelregels en de " +
+    "startwaarden doen, zonder elke regel apart te bespreken. Sluit af met de tip: wil je meer weten " +
+    "over de modelregels of de startwaarden, druk dan op de knop Uitleg bij Modelregels of " +
+    "Startwaarden, of vul daar een regelnummer in.";
+
+$("#ModelUitleg").click(function() {
+    RequestAIuitleg(MODEL_UITLEG_VRAAG, true, "HET MODEL");
+});
 
 $("#ModelregelsUitleg").click(function() {   // uitleg over modelregels
     

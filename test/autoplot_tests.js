@@ -85,7 +85,9 @@ describe('autoplot.js - kies automatisch relevante grafieken', function() {
             if (/\.\.\.|…/.test(model.modelregels + model.startwaarden)) return; // in te vullen door leerling
             var analysis = run_model(model, 500);
             assert.isAbove(analysis.graphs.length, 0, fn);
-            assert.isNotNull(analysis.time, fn);
+            // examen 2026-II Phobos loopt over de afstand s (stapjes ds), zonder tijd
+            if (fn == 'examenvwo2026-2.xml') assert.equal(analysis.graphs[0].x, 's', fn);
+            else assert.isNotNull(analysis.time, fn);
             count += 1;
         });
         assert.isAbove(count, 5);
@@ -132,6 +134,48 @@ describe('evaluator.js - foutmeldingen en stop', function() {
         evaluator.run();
         assert.isTrue(evaluator.stopped);
         assert.isBelow(evaluator.result.length, 10);
+    });
+
+    it('na stop wordt niet verder gerekend (iteraties toevoegen of debugger)', function() {
+        var model = new evaluator_js.Model();
+        model.startwaarden = "t=0";
+        model.modelregels = "t = t + 1\nals t > 4 dan stop eindals";
+        var evaluator = new evaluator_js.ModelregelsEvaluator(model, false);
+        evaluator.set_state(100, true, false);
+        evaluator.run();
+        var rows = evaluator.result.length;
+        evaluator.set_state(10, false, false);
+        evaluator.run();
+        assert.equal(evaluator.result.length, rows);
+        evaluator.set_state(1, false, true);
+        evaluator.run();
+        assert.equal(evaluator.result.length, rows);
+        assert.isTrue(evaluator.stopped);
+    });
+
+    it('debugger: een regel uitvoeren is geen stop', function() {
+        var model = new evaluator_js.Model();
+        model.startwaarden = "t=0";
+        model.modelregels = "t = t + 1\nx = 2 * t";
+        var evaluator = new evaluator_js.ModelregelsEvaluator(model, false);
+        evaluator.set_state(1, true, true);
+        evaluator.run();
+        assert.isFalse(evaluator.stopped);
+        evaluator.set_state(1, false, true);
+        evaluator.run();
+        assert.isFalse(evaluator.stopped);
+        assert.deepEqual(evaluator.result[1], [1, 2]);
+    });
+
+    it('zonder stop: stopped is onwaar', function() {
+        var model = new evaluator_js.Model();
+        model.startwaarden = "t=0";
+        model.modelregels = "t = t + 1\nals t > 400 dan stop eindals";
+        var evaluator = new evaluator_js.ModelregelsEvaluator(model, false);
+        evaluator.set_state(10, true, false);
+        evaluator.run();
+        assert.isFalse(evaluator.stopped);
+        assert.equal(evaluator.result.length, 11);
     });
 
     it('ontbrekende startwaarde: melding met regelnummer en naam', function() {

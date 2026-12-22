@@ -5,7 +5,15 @@
 var config_js_loaded = true;
 
 
-var N_default = 1500;		// default waarde voor N (aantal iteraties)
+var N_default = 1500;
+
+// Struiklab: eenheden met blokhaken (v = 0 '[m/s]) niet tonen in de grafiek, de tabel en de downloads.
+// Zet op true om Toms eenheden weer te tonen.
+var eenheden_tonen = false;
+
+// Struiklab: de keuze Tekst | Tekst + grafisch verbergen; het model is altijd alleen tekst.
+// Zet op true om Toms grafische model weer te tonen.
+var grafisch_tonen = false;		// default waarde voor N (aantal iteraties)
 
 var urls = {
     test: 'aHR0cHM6Ly9uYWNodGplLnN0cnVpa2xhYi5ubC93ZWJob29rLXRlc3QvZThmNWNlY2EtYWU2Yy00MmQwLTllMTQtMjQ3NzYwMjM1MmUx',
@@ -29,11 +37,6 @@ var title_link = 'https://www.github.com/tomkooij/modelleertaal';
 var full_webapp = [
             {id: "#model_keuze", action: "show"},
             {id: "#permalink", action: "show"},
-            {id: "#open_file_dialog", action: "show"},
-            // model blok
-            {id: "#continue_dialog", action: "show"},
-            {id: "#debugger_dialog", action: "show"},
-            // tabel output
           ];
 
 var leerling_versie = [
@@ -41,11 +44,6 @@ var leerling_versie = [
             // bovenste blok
             {id: "#model_keuze", action: "show"},
             {id: "#permalink", action: "hide"},
-            {id: "#open_file_dialog", action: "hide"},
-            // model blok
-            {id: "#continue_dialog", action: "hide"},
-            {id: "#debugger_dialog", action: "hide"},
-            // tabel output
           ];
 
 var profiellen = [leerling_versie, full_webapp];
