@@ -1097,6 +1097,9 @@ ModelleertaalApp.prototype.set_grafisch_stijl = function(stijl, save) {
 
 ModelleertaalApp.prototype.set_grafisch_eenheden = function(on, save) {
   // units: after the names in the diagram, and a field Eenheid in the forms
+  // Struiklab: with eenheden_tonen = false (config.js) the toggle is gone and units stay off,
+  // also when a saved setting says otherwise
+  if (typeof window !== 'undefined' && window.eenheden_tonen === false) on = false;
   this.grafisch_eenheden = !!on;
   $(this.dom_grafisch_eenheden).prop('checked', this.grafisch_eenheden);
   $('#grafisch_dt_eenheid').prop('hidden', !this.grafisch_eenheden);

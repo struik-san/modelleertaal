@@ -12,7 +12,7 @@
 - Modellen: groepen Struiklab (eigen lesmodellen), Docent modellen (alleen met ?teacher=1), daarna Toms verzamelingen.
   update_models_js.py van Tom met de mappen examens/ en docent/; Toms nieuwe examens staan in modellen/examens/. modellen/leeg.xml terug voor Toms knop Nieuw.
 - Eenheden met blokhaken ('[m/s]) niet in de grafiek, de tabel, de downloads en bij × dt (config.js: eenheden_tonen = false);
-  ook uit de rondleiding gehaald.
+  ook uit de rondleiding gehaald. Het vinkje eenheden onder het diagram is weg (eenheden blijven daar uit).
 - Klik op een punt van de grafiek toont weer de waarden van alle variabelen in een tabelletje onder de grafiek.
 
 ## [6.1.0-AI] (Struiklab)

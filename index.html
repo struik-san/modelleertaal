@@ -1586,6 +1586,8 @@
         .area_graph.vol .graph_wrap { flex: 1 1 auto; display: flex; flex-direction: column; }
         .area_graph.vol #graph { flex: 1 1 auto; height: auto; min-height: 300px; }
         #clickdata { margin-top: 8px; }
+        /* Struiklab: geen eenheden met blokhaken, dus ook geen vinkje eenheden onder het diagram */
+        #grafisch_eenheden_keuze { display: none; }
         #clickdata:empty { display: none; }
         /* ===== AIhelp ===== */
         .card.top_card { background: var(--kleur-top); }
@@ -1716,7 +1718,7 @@
                             <span><svg width="16" height="16"><circle cx="8" cy="8" r="6.5" fill="#fff" stroke="#000" stroke-width="1.2"/></svg>hulpvariabele of constante</span>
                             <span><svg width="24" height="10"><path d="M1,5 H19" stroke="#000" stroke-width="1.3"/><path d="M14,1.5 L23,5 L14,8.5 L16,5 z" fill="#000"/></svg>hangt af van</span>
                         </div>
-                        <label class="grafisch_formules" title="Zet de eenheid achter de namen, en een veld Eenheid in de formulieren. Een eenheid die je niet invult wordt waar het kan uit de formules afgeleid.">
+                        <label class="grafisch_formules" id="grafisch_eenheden_keuze" title="Zet de eenheid achter de namen, en een veld Eenheid in de formulieren. Een eenheid die je niet invult wordt waar het kan uit de formules afgeleid.">
                             <input type="checkbox" id="grafisch_eenheden"> eenheden</label>
                         <label class="grafisch_formules" title="Zet bij elk symbool de formule of de beginwaarde, zoals in de examens van 2015 en 2016">
                             <input type="checkbox" id="grafisch_formules"> formules</label>
