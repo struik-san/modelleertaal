@@ -25,6 +25,7 @@
 - Alleen de rondleiding voor leerlingen; de knop Rondleiding start die meteen (TONEN in rondleiding.js).
 - Klik op een punt van de grafiek toont weer de waarden van alle variabelen in een tabelletje boven de grafiek
   (met een vaste plek, zodat de grafiek niet verspringt).
+- Knop **Wissel met grafiek** in het vak van het hulpje: grafiek en hulpje wisselen van plek (onthouden in de browser).
 
 ## [6.1.0-AI] (Struiklab)
 10 nov 2026

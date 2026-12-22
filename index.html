@@ -1574,6 +1574,12 @@
                 grid-template-areas: "model" "ai" "graph" "table";
             }
         }
+        /* knop Wissel: grafiek links onder het model, hulpje rechts */
+        .workspace.wissel { grid-template-areas: "model ai" "graph ai" "table table"; }
+        @media (max-width: 960px) {
+            .workspace.wissel { grid-template-areas: "model" "graph" "ai" "table"; }
+        }
+        .wissel_knop { align-self: flex-end; margin-bottom: -4px; }
         /* grafiek beeldvullend (knop onder de grafiek; sluiten met de knop of Esc) */
         #graph_vol_sluit { display: none; margin-left: auto; }
         .area_graph.vol #graph_vol_sluit { display: inline-block; }
@@ -1765,6 +1771,7 @@
             </section>
 
             <section class="card area_ai" aria-label="AI-hulp">
+                <button id="wissel_ai" type="button" class="small_action wissel_knop" title="Zet de grafiek en het hulpje op elkaars plek">&#8644; Wissel met grafiek</button>
             <div id="AI_hulpje_dialog">
                 Stel hier je vraag over het model. Druk daarna op Enter. <em>Het hulpje weet niet wat jouw opdracht is en kent ook de antwoorden van de uitwerkingen niet. Stel dus de juiste vraag!</em><br>
                 <textarea id="AI_vraag" rows="1" spellcheck="false" aria-label="Vraag aan de AI-hulp"></textarea>
@@ -1930,6 +1937,21 @@
                 veld.on('input keyup', pasAan);
                 $(window).on('resize', pasAan);
                 pasAan();
+            })();
+
+            // Wissel: grafiek en hulpje op elkaars plek (blijft onthouden in deze browser)
+            (function() {
+                var KEY = 'modelleertaal_wissel_ai';
+                function zet(aan) {
+                    $('.workspace').toggleClass('wissel', aan);
+                    $('#wissel_ai').attr('aria-pressed', String(aan));
+                    try { if (aan) localStorage.setItem(KEY, '1'); else localStorage.removeItem(KEY); } catch (e) { }
+                    setTimeout(function() { if (m.results_available()) m.do_plot(); }, 50);
+                }
+                var bewaard = false;
+                try { bewaard = localStorage.getItem(KEY) === '1'; } catch (e) { }
+                if (bewaard) zet(true);
+                $('#wissel_ai').click(function() { zet(!$('.workspace').hasClass('wissel')); });
             })();
 
             // Grafiek beeldvullend: knop onder de grafiek; sluiten met Sluiten of Esc, en echt schermvullend waar de browser dat toestaat.
