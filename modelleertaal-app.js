@@ -2779,7 +2779,9 @@ ModelleertaalApp.prototype.plot_steps = function() {
   this.read_xy = null;
   $(this.dom_graph_note).empty().append($('<span>').text(gray ?
     'Stap voor stap: de punten tot nu toe, grijs is de laatste Run.' : 'Stap voor stap: de punten tot nu toe.'));
-  this.plot_graph(dataset, x, ys);
+  // gelijke schaal (1:1) as after Run: the same picture, also while stepping
+  var equal = (x == this.xvar) && this.equal_axes(ys, []);
+  this.plot_graph(dataset, x, ys, [], equal);
   $(this.dom_graph).addClass('stepping');
 };
 
