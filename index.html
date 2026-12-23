@@ -1730,6 +1730,12 @@
         html[data-thema="donker"] input[type="button"]:hover { background: var(--button-hover); }
         html[data-thema="donker"] #ModelUitleg { border-color: var(--kleur-ai-rand); }
         html[data-thema="donker"] .brand img.logo { border-radius: 6px; }
+        /* grafiek: getallen langs de assen, astitels en het label bij de muis (Flot zet die zelf zwart op wit) */
+        html[data-thema="donker"] #graph svg text { fill: var(--muted); }
+        html[data-thema="donker"] #graph svg text.axisLabels { fill: var(--text); }
+        html[data-thema="donker"] .flotTip {
+            background: var(--card) !important; color: var(--text); border-color: var(--border) !important;
+        }
         /* Buy me a coffee: de knop heeft de gele kleur van de lichte titelbalk; in donker doorzichtig */
         html[data-thema="donker"] .bmc-btn {
             background-color: transparent !important; border-color: transparent !important; box-shadow: none !important;
