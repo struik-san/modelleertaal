@@ -1,3 +1,7 @@
+function ToonAIAntwoord() {     // Struiklab: het antwoordvak van het hulpje in beeld (scrollen als het nodig is)
+    if (window.m && m.reveal) m.reveal("#AIAntwoord");
+}
+
 function AIkop(vraagaanAI, kop) {     // the header line above an answer
     return "**********" + " UITLEG OVER " + (kop || vraagaanAI) + " ***********\n";
 }
@@ -6,6 +10,7 @@ function ZetAIKop(vraagaanAI, kop) {     // Struiklab: show the header at once, 
     var headerLine = AIkop(vraagaanAI, kop);
     $("#AIresponse").val(headerLine + "\n" + $("#AIresponse").val());
     $("#AIresponse").scrollTop(0);
+    ToonAIAntwoord();
     return headerLine;
 }
 
@@ -25,6 +30,7 @@ function AddAIAntwoord(vraagaanAI, inputtext, kop) {     // Add the answer under
 
         // Scroll to the top of the textarea
         $("#AIresponse").scrollTop(0);
+        ToonAIAntwoord();
 
     }
 
@@ -46,6 +52,7 @@ function RequestAIuitleg(uitleg, isVrijeVraag = false, kop) {
         console.warn(`RequestAIuitleg is throttled. Please wait ${remainingTime} seconds before making another request.`);
         $("#AIresponse").val('Wacht alsjeblieft nog ' + remainingTime + ' seconden met een nieuwe vraag...\n\n' + $("#AIresponse").val());
         $("#AIresponse").scrollTop(0); // Struiklab: bovenaan, zodat de leerling het ziet
+        ToonAIAntwoord();
         return; // Exit the function without making the request
     }
     

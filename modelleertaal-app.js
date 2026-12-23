@@ -96,6 +96,7 @@ function ModelleertaalApp(params) {
   this.dom_zoom_reset = "#zoom_reset";
   this.dom_multiplot = "#multiplot";
   this.dom_yaxis_zero = "#yaxis_zero";
+  this.dom_gelijke_schaal = "#gelijke_schaal";
   this.dom_model_keuze = "#model_keuze";
   this.dom_model_groep = "#model_groep";
   this.dom_permalink = "#permalink";
@@ -124,6 +125,8 @@ function ModelleertaalApp(params) {
   this.grafisch_moved = {};   // positions of elements dragged by the user
   this.model_title = '';
   this.units = {};   // name --> unit, from the comments of the model (eenheden.js)
+  this.length_units = {};   // all units (also when they are not shown): gelijke schaal (assen.js)
+  this.equal_choice = {};   // gelijke schaal (1:1) chosen by the user: axes --> true/false
 
   this.read_model();
   this.fill_functies();
@@ -548,6 +551,14 @@ function ModelleertaalApp(params) {
   $(this.dom_yaxis_zero).change(function() {
     self.yaxis_autoscale = !$(this).prop('checked');
     self.save_settings();
+    self.do_plot();
+  });
+
+  // gelijke schaal (1:1): automatic for x and y of an orbit, the user can change it (for these axes)
+  $(this.dom_gelijke_schaal).change(function() {
+    self.equal_choice[self.equal_key()] = $(this).prop('checked');
+    self.zoom = null;
+    $(self.dom_zoom_reset).prop('hidden', true);
     self.do_plot();
   });
 
@@ -2563,22 +2574,22 @@ ModelleertaalApp.prototype.run = function() {
     this.compare_text = this.previous ?
       vergelijk.describe(vergelijk.differences(this.previous.source, this.last_source)) : '';
     this.after_run();
-    // small screen: the graph is below the model.
-    this.reveal(this.dom_graph);
+    // the graph in view (also below the model or the hulpje): the whole card when it fits
+    this.reveal($(this.dom_graph).closest('section')[0] || this.dom_graph);
   }
   return this.has_run;
 };
 
 
 ModelleertaalApp.prototype.reveal = function(dom) {
-  // scroll to element, if it is not on screen
+  // scroll to element, if it is not (completely) on screen. Higher than the screen: the top in view.
   var element = $(dom)[0];
   if (!element || !element.getBoundingClientRect || !element.scrollIntoView) return;
+  if ($(element).closest('.area_graph.vol').length || !$(element).is(':visible')) return;
   var rect = element.getBoundingClientRect();
-  var visible = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
-  if (visible < Math.min(rect.height, window.innerHeight) / 2) {
-    element.scrollIntoView({behavior: 'smooth', block: 'nearest'});
-  }
+  var screen = window.innerHeight || document.documentElement.clientHeight;
+  if (rect.top >= 0 && rect.bottom <= screen) return;
+  element.scrollIntoView({behavior: 'smooth', block: (rect.height <= screen) ? 'nearest' : 'start'});
 };
 
 
@@ -2659,6 +2670,7 @@ ModelleertaalApp.prototype.start_stepping = function() {
   this.clear_message();
   this.read_model();
   this.units = this.derive_units();
+  this.length_units = this.all_units();
   try {
     // check the model (and find the columns of the table) without computing an iteration
     var evaluator = new evaluator_js.ModelregelsEvaluator(this.model, this.debug);
@@ -2782,6 +2794,7 @@ ModelleertaalApp.prototype.setup_run = function() {
 
   this.read_model();
   this.units = this.derive_units();
+  this.length_units = this.all_units();
 
   try {
     this.evaluator = new evaluator_js.ModelregelsEvaluator(this.model, this.debug);
@@ -3322,7 +3335,14 @@ ModelleertaalApp.prototype.do_plot = function() {
       .text('\ud83d\udccc Houd vast'));
   }
   if (note) note_box.append($('<span>').text(' ' + note));
-  this.plot_graph(dataset, this.xvar, y_names, split.right);
+  var equal = this.equal_axes(y_names, split.right);
+  if (equal) {
+    note_box.append($('<span>').addClass('gelijke_schaal_note')
+      .attr('title', 'Een hokje op de horizontale as is even groot als een hokje op de verticale as. ' +
+                     'Een cirkel ziet er dan ook uit als een cirkel. Uitzetten: vink gelijke schaal uit.')
+      .text(' Beide assen hebben dezelfde schaal (1:1).'));
+  }
+  this.plot_graph(dataset, this.xvar, y_names, split.right, equal);
   if (read_text) read_text = read_text.concat(this.tangent_text());
   this.show_read_label(read_text);
   this.select_thumbnail();
@@ -3346,6 +3366,32 @@ ModelleertaalApp.prototype.show_clickdata = function() {
   table.append($('<thead>').append(this.table_header(this.allVars)));
   table.append($('<tbody>').append(this.table_row(this.results, this.read.row)));
   box.append($('<div>').addClass('table_scroll').append(table));
+};
+
+
+ModelleertaalApp.prototype.all_units = function() {
+  // all units, also when they are not shown (eenheden_tonen = false): only for gelijke schaal
+  try {
+    return eenheden.derive(this.model.startwaarden, this.model.modelregels).units;
+  } catch (err) {
+    return {};
+  }
+};
+
+
+ModelleertaalApp.prototype.equal_key = function() {
+  return [this.xvar, this.multiplot ? this.multi_yvars.join(',') : this.yvar].join('|');
+};
+
+
+ModelleertaalApp.prototype.equal_axes = function(y_names, y2_names) {
+  // gelijke schaal on both axes? Not with a second axis on the right.
+  var possible = y_names.length > 0 && y2_names.length === 0;
+  var key = this.equal_key();
+  var on = possible && (this.equal_choice.hasOwnProperty(key) ? this.equal_choice[key] :
+                        assen.gelijke_schaal(this.xvar, y_names, this.length_units));
+  $(this.dom_gelijke_schaal).prop('checked', on).prop('disabled', !possible);
+  return on;
 };
 
 
@@ -3539,8 +3585,9 @@ ModelleertaalApp.prototype.show_read_label = function(text) {
 };
 
 
-ModelleertaalApp.prototype.plot_graph = function(dataset, x_name, y_names, y2_names) {
+ModelleertaalApp.prototype.plot_graph = function(dataset, x_name, y_names, y2_names, equal) {
   // y_names: the variables on the vertical axis, y2_names (optional): on the second axis (right).
+  // equal: the same scale on both axes (gelijke schaal, assen.js)
   // The axes show the units (eenheden.js)
 
   var self = this;
@@ -3687,6 +3734,21 @@ ModelleertaalApp.prototype.plot_graph = function(dataset, x_name, y_names, y2_na
     }
   };
   this.plot_object = $.plot($(this.dom_graph), dataset, options);
+
+  // Gelijke schaal: the axes as plotted, one of the two wider (same units per pixel), the same
+  // tick size on both axes (square grid). Plot again with these axes.
+  if (equal) {
+    var plotted = this.plot_object.getAxes();
+    var r = assen.equal_ranges({min: plotted.xaxis.min, max: plotted.xaxis.max},
+                               {min: plotted.yaxis.min, max: plotted.yaxis.max},
+                               this.plot_object.width(), this.plot_object.height(), 60);
+    if (r) {
+      $.extend(options.xaxis, {min: r.x.min, max: r.x.max, autoScale: 'none', tickSize: r.tickSize});
+      $.extend(options.yaxes[0], {min: r.y.min, max: r.y.max, autoScale: 'none', tickSize: r.tickSize});
+      $(this.dom_graph).empty();
+      this.plot_object = $.plot($(this.dom_graph), dataset, options);
+    }
+  }
 
   // Aflezen: the tangent from axis to axis. The axes are known now: plot again with the tangent and the
   // same axes (the tangent must not change the axes).
@@ -3915,6 +3977,8 @@ ModelleertaalApp.prototype.init_app = function() {
   this.results = [];
   this.allVars = [];
   this.units = {};
+  this.length_units = {};
+  this.equal_choice = {};
   this.read = null;
   this.table_limit = 10;
   this.zoom = null;
