@@ -2602,6 +2602,20 @@ ModelleertaalApp.prototype.format_text = function(x) {
 };
 
 
+ModelleertaalApp.prototype.format_significant = function(x) {
+  // Aflezen: a number with all its significant figures (4 --> 4,000), as on paper. Very large or
+  // very small: 1,500·10¹¹
+  if (typeof x != 'number' || !isFinite(x) || x === 0) return this.format_text(x);
+  var text = x.toPrecision(this.precision);
+  var e = text.indexOf('e');
+  if (e == -1) return text.replace('.', ',');
+  var SUP = {'0': '\u2070', '1': '\u00b9', '2': '\u00b2', '3': '\u00b3', '4': '\u2074', '5': '\u2075',
+             '6': '\u2076', '7': '\u2077', '8': '\u2078', '9': '\u2079', '-': '\u207b'};
+  var power = String(Number(text.slice(e + 1))).split('').map(function(c) { return SUP[c]; }).join('');
+  return text.slice(0, e).replace('.', ',') + '\u00b710' + power;
+};
+
+
 //
 // Stap voor stap: one modelregel per click, with the calculation in numbers (stapper.js)
 //
@@ -3458,7 +3472,7 @@ ModelleertaalApp.prototype.read_point = function(dataset) {
 
   function value(name, val) {
     var unit = self.units.hasOwnProperty(name) ? ' ' + self.units[name] : '';
-    return name + ' = ' + self.format_text(val) + unit;
+    return name + ' = ' + self.format_significant(val) + unit;
   }
   var text = [value(this.xvar, x), value(read.yvar, y)];
   var axis = this.axis_of ? this.axis_of(read.yvar) : 1;
@@ -3490,7 +3504,7 @@ ModelleertaalApp.prototype.tangent_text = function() {
   if (!this.read.tangent) return [{text: 'klik op de raaklijn voor de helling', cls: 'read_hint'}];
   var a = t.line[0], b = t.line[1];
   var dx = b[0] - a[0], dy = b[1] - a[1];
-  function num(v) { return self.format_text(v).replace('-', '\u2212'); }
+  function num(v) { return self.format_significant(v).replace('-', '\u2212'); }
   function minus(v) { return (v < 0) ? '(' + num(v) + ')' : num(v); }
   function difference(v1, v2) { return num(v2) + ' − ' + minus(v1); }
   var slope_unit = aflezen.slope_unit(this.units[t.yvar], this.units[t.xvar]);
@@ -3562,7 +3576,7 @@ ModelleertaalApp.prototype.show_read_label = function(text) {
     t.line.forEach(function(p, i) {
       var o = self.plot_object.pointOffset({x: p[0], y: p[1], yaxis: t.axis || 1});
       var end = $('<div class="read_label read_end">').appendTo(graph)
-        .text('(' + self.format_text(p[0]) + '; ' + self.format_text(p[1]) + ')');
+        .text('(' + self.format_significant(p[0]) + '; ' + self.format_significant(p[1]) + ')');
       var ew = end.outerWidth(), eh = end.outerHeight();
       var el = (i === 0) ? o.left + 8 : o.left - ew - 8;
       var et = (o.top - eh - 6 < 0) ? o.top + 6 : o.top - eh - 6;
