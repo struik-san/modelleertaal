@@ -31,7 +31,7 @@ var base_url = 'https://modelleren.struiklab.nl/index.html';
 
 // titelbalk bovenaan
 var title = 'Modelleertaal met hulpje';
-var title_link = 'https://www.github.com/tomkooij/modelleertaal';
+var title_link = 'https://github.com/struik-san/modelleertaal';
 
 // definitie van het "profiel", welke knoppen staan aan enz.
 var full_webapp = [
