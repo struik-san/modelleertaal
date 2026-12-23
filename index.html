@@ -1730,6 +1730,10 @@
         html[data-thema="donker"] input[type="button"]:hover { background: var(--button-hover); }
         html[data-thema="donker"] #ModelUitleg { border-color: var(--kleur-ai-rand); }
         html[data-thema="donker"] .brand img.logo { border-radius: 6px; }
+        /* Buy me a coffee: de knop heeft de gele kleur van de lichte titelbalk; in donker doorzichtig */
+        html[data-thema="donker"] .bmc-btn {
+            background-color: transparent !important; border-color: transparent !important; box-shadow: none !important;
+        }
         html[data-thema="donker"] .tour_spot { box-shadow: 0 0 0 3px #60a5fa, 0 0 0 9999px rgba(0, 0, 0, 0.6); }
         /* CodeMirror (de modelregels en startwaarden) */
         html[data-thema="donker"] .CodeMirror { background: var(--field); color: var(--text); }
