@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Modelleren met hulpje</title>
 
-    <!-- VERSIE: verhoog het nummer (?v=3 -> ?v=4) op alle drie de plekken (config.js, models.js,
+    <!-- VERSIE: verhoog het nummer (?v=3 -> ?v=5) op alle drie de plekken (config.js, models.js,
          modelleertaal-app.browser.js) bij elke update, zodat browsers de nieuwe bestanden ophalen. -->
-    <script src="config.js?v=4"></script>
+    <script src="config.js?v=5"></script>
     <!--
 
     Note to self:
@@ -58,6 +58,17 @@
         };
     </script>
 
+    <script>
+        // Donkere modus: de keuze van de knop (bewaard in deze browser), anders de instelling van het apparaat.
+        // Hier al, voor de stijlen, zodat de pagina niet eerst licht flitst.
+        (function() {
+            var keuze = null;
+            try { keuze = localStorage.getItem('modelleertaal_thema'); } catch (e) { }
+            var donker = keuze ? keuze === 'donker' :
+                !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            document.documentElement.setAttribute('data-thema', donker ? 'donker' : 'licht');
+        })();
+    </script>
     <link rel="stylesheet" href="scripts/codemirror.css">
     <style>
         :root {
@@ -68,6 +79,31 @@
             --muted: #4b5563;
             --primary: #1d4ed8;
             --primary-dark: #1e3a8a;
+            /* invoervelden, knoppen en lichte tinten (in donker: zie html[data-thema="donker"]) */
+            --field: #fff;
+            --field-border: #9ca3af;
+            --button: #f9fafb;
+            --button-hover: #e5e7eb;
+            --focus-ring: #93c5fd;
+            --subtle: #f3f4f6;
+            --row-hover: #f9fafb;
+            --hairline: #e5e7eb;
+            --tint-blue: #eff6ff;
+            --tint-blue-2: #dbeafe;
+            --tint-amber: #fef3c7;
+            --tint-amber-light: #fffbeb;
+            --tint-amber-line: #fcd34d;
+            --amber-text: #92400e;
+            --tint-red: #fef2f2;
+            --tint-red-2: #fee2e2;
+            --red-text: #991b1b;
+            --error-line: #fecaca;
+            --step-cell: #fde68a;
+            --ok-border: #16a34a;
+            --ok-text: #166534;
+            --zoom-bg: rgba(29, 78, 216, 0.08);
+            --read-label-bg: rgba(255, 255, 255, 0.92);
+            color-scheme: light;
         }
 
         * {
@@ -137,8 +173,8 @@
         }
 
         #model_titel:focus {
-            border-color: #9ca3af;
-            background: #fff;
+            border-color: var(--field-border);
+            background: var(--field);
         }
 
         /* kop van een kaart met een kleine knop rechts */
@@ -170,8 +206,8 @@
 
         /* Deel link: bevestiging in de knop zelf */
         #permalink.done {
-            border-color: #16a34a;
-            color: #166534;
+            border-color: var(--ok-border);
+            color: var(--ok-text);
         }
 
         /* knoppen en invoervelden */
@@ -185,9 +221,9 @@
         select,
         input[type="text"],
         input[type="number"] {
-            border: 1px solid #9ca3af;
+            border: 1px solid var(--field-border);
             border-radius: 6px;
-            background: #fff;
+            background: var(--field);
             color: var(--text);
             padding: 6px 10px;
             min-height: 36px;
@@ -195,18 +231,18 @@
 
         button {
             cursor: pointer;
-            background: #f9fafb;
+            background: var(--button);
         }
 
         button:hover {
-            background: #e5e7eb;
+            background: var(--button-hover);
         }
 
         button:focus-visible,
         select:focus-visible,
         input:focus-visible,
         summary:focus-visible {
-            outline: 3px solid #93c5fd;
+            outline: 3px solid var(--focus-ring);
             outline-offset: 1px;
         }
 
@@ -264,8 +300,8 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            border-color: #93c5fd;
-            background: #eff6ff;
+            border-color: var(--focus-ring);
+            background: var(--tint-blue);
             color: var(--primary);
             font-weight: 600;
             border-radius: 999px;
@@ -273,7 +309,7 @@
         }
 
         #rondleiding_knop:hover {
-            background: #dbeafe;
+            background: var(--tint-blue-2);
             border-color: var(--primary);
         }
 
@@ -347,7 +383,7 @@
 
         .tour_menu button:hover,
         .tour_menu button:focus-visible {
-            background: #eff6ff;
+            background: var(--tint-blue);
         }
 
         .tour_menu button b {
@@ -393,7 +429,7 @@
 
         .tour_ballon code {
             font-size: 0.85em;
-            background: #f3f4f6;
+            background: var(--subtle);
             padding: 1px 4px;
             border-radius: 4px;
         }
@@ -407,7 +443,7 @@
             margin: 0 0 8px;
             padding: 6px 10px;
             border-left: 3px solid #f59e0b;
-            background: #fffbeb;
+            background: var(--tint-amber-light);
             border-radius: 4px;
             font-size: 0.9rem;
         }
@@ -485,7 +521,7 @@
         }
 
         #run.attention {
-            box-shadow: 0 0 0 4px #bfdbfe;
+            box-shadow: 0 0 0 4px var(--tint-blue-2);
         }
 
         #NBox {
@@ -497,7 +533,7 @@
             flex-basis: 100%;
             font-family: ui-monospace, Consolas, "Courier New", monospace;
             font-size: 0.95rem;
-            background: #eff6ff;
+            background: var(--tint-blue);
             border-left: 4px solid var(--primary);
             padding: 6px 10px;
             white-space: pre-wrap;
@@ -575,17 +611,17 @@
         }
 
         #message.error {
-            background: #fef2f2;
+            background: var(--tint-red);
             border-color: #dc2626;
         }
 
         #message.warning {
-            background: #fffbeb;
+            background: var(--tint-amber-light);
             border-color: #d97706;
         }
 
         #message.info {
-            background: #eff6ff;
+            background: var(--tint-blue);
             border-color: #2563eb;
         }
 
@@ -691,7 +727,7 @@
         }
 
         .mt-error-line {
-            background: #fecaca;
+            background: var(--error-line);
         }
 
         .mt-error-gutter {
@@ -725,16 +761,16 @@
         }
 
         .mt-trace-line {
-            background: #dbeafe;
+            background: var(--tint-blue-2);
         }
 
         /* Stap voor stap: de rij van de iteratie en de cel die net veranderde */
         tr.mt-step-row td {
-            background: #eff6ff;
+            background: var(--tint-blue);
         }
 
         td.mt-step-cell {
-            background: #fde68a !important;
+            background: var(--step-cell) !important;
             font-weight: 700;
         }
 
@@ -768,8 +804,8 @@
         .zoom_box {
             position: absolute;
             z-index: 2;
-            border: 1px dashed #1d4ed8;
-            background: rgba(29, 78, 216, 0.08);
+            border: 1px dashed var(--primary);
+            background: var(--zoom-bg);
             pointer-events: none;
         }
 
@@ -797,7 +833,7 @@
         .axis_pick:hover,
         .axis_pick:focus-within {
             border-color: var(--primary);
-            background: rgba(29, 78, 216, 0.06);
+            background: var(--zoom-bg);
         }
 
         .axis_pick select {
@@ -865,19 +901,19 @@
             flex-direction: column;
             align-items: center;
             padding: 3px 3px 4px;
-            background: #fff;
+            background: var(--field);
             border: 2px solid var(--border);
             font-size: 0.85rem;
             line-height: 1.2;
         }
 
         #graph_tabs button:hover {
-            border-color: #6b7280;
+            border-color: var(--muted);
         }
 
         #graph_tabs button.selected {
             border-color: var(--primary);
-            background: #eff6ff;
+            background: var(--tint-blue);
             font-weight: 600;
         }
 
@@ -925,9 +961,9 @@
         }
 
         #graph_note button.pin[aria-pressed="true"] {
-            background: #fef3c7;
+            background: var(--tint-amber);
             border-color: #d97706;
-            color: #92400e;
+            color: var(--amber-text);
         }
 
 
@@ -951,7 +987,7 @@
         }
 
         table.table th {
-            background: #f3f4f6;
+            background: var(--subtle);
             text-align: center;
         }
 
@@ -976,10 +1012,10 @@
             position: absolute;
             z-index: 2;
             padding: 3px 7px;
-            background: rgba(255, 255, 255, 0.92);
+            background: var(--read-label-bg);
             border: 1px solid #d97706;
             border-radius: 4px;
-            color: #111827;
+            color: var(--text);
             font-size: 0.85rem;
             line-height: 1.35;
             white-space: nowrap;
@@ -987,14 +1023,14 @@
         }
 
         .read_label .read_hint {
-            color: #6b7280;
+            color: var(--muted);
             font-style: italic;
         }
 
         .read_label .read_first {
             margin-top: 3px;
             padding-top: 3px;
-            border-top: 1px solid #fcd34d;
+            border-top: 1px solid var(--tint-amber-line);
         }
 
         .read_label .read_result {
@@ -1018,7 +1054,7 @@
 
         .read_label .frac_den {
             padding: 0 3px;
-            border-top: 1px solid #111827;
+            border-top: 1px solid var(--text);
         }
 
         .read_label.read_end {
@@ -1035,12 +1071,12 @@
         }
 
         #datatable tbody tr[data-row]:hover td {
-            background: #f9fafb;
+            background: var(--row-hover);
         }
 
         tr.mt-read-row td,
         #datatable tbody tr.mt-read-row:hover td {
-            background: #fef3c7;
+            background: var(--tint-amber);
         }
 
         /* kop van de modelkaart: titel en de keuze Tekst | Tekst + grafisch */
@@ -1061,7 +1097,7 @@
 
         .view_switch, .stijl_switch {
             display: inline-flex;
-            border: 1px solid #9ca3af;
+            border: 1px solid var(--field-border);
             border-radius: 6px;
             overflow: hidden;
         }
@@ -1072,12 +1108,12 @@
             min-height: 30px;
             padding: 3px 12px;
             font-size: 0.9rem;
-            background: #fff;
+            background: var(--field);
             color: var(--muted);
         }
 
         .view_switch button + button, .stijl_switch button + button {
-            border-left: 1px solid #9ca3af;
+            border-left: 1px solid var(--field-border);
         }
 
         .view_switch button[aria-pressed="true"], .stijl_switch button[aria-pressed="true"] {
@@ -1154,11 +1190,11 @@
         }
 
         #grafisch_tabel tr[data-id]:hover {
-            background: #eff6ff;
+            background: var(--tint-blue);
         }
 
         #grafisch_tabel tr.selected {
-            background: #fef3c7;
+            background: var(--tint-amber);
         }
 
         /* graph stays in view while scrolling through a long model (wide, high screens) */
@@ -1265,7 +1301,7 @@
 
         .grafisch_dt input.invalid {
             border-color: #dc2626;
-            box-shadow: 0 0 0 2px #fecaca;
+            box-shadow: 0 0 0 2px var(--error-line);
         }
 
         .grafisch_zoom {
@@ -1351,7 +1387,7 @@
 
         /* lines in the editors that belong to the selected symbol */
         .mt-link-line {
-            background: #fef3c7;
+            background: var(--tint-amber);
         }
 
         #grafisch_knoppen {
@@ -1365,8 +1401,8 @@
             margin-top: 10px;
             padding: 8px 12px;
             border-radius: 6px;
-            background: #fee2e2;
-            color: #991b1b;
+            background: var(--tint-red-2);
+            color: var(--red-text);
         }
 
         #grafisch_model > #grafisch_melding:empty {
@@ -1405,8 +1441,8 @@
         .grafisch_form_melding:not(:empty) {
             padding: 6px 10px;
             border-radius: 6px;
-            background: #fee2e2;
-            color: #991b1b;
+            background: var(--tint-red-2);
+            color: var(--red-text);
             font-size: 0.9rem;
         }
 
@@ -1447,7 +1483,7 @@
 
         .grafisch_form input.invalid {
             border-color: #dc2626;
-            box-shadow: 0 0 0 2px #fecaca;
+            box-shadow: 0 0 0 2px var(--error-line);
         }
 
         /* names of the variables: click to put the name in the formula */
@@ -1467,7 +1503,7 @@
             border-radius: 10px;
             font-family: ui-monospace, Consolas, monospace;
             font-size: 0.85rem;
-            background: #eff6ff;
+            background: var(--tint-blue);
         }
 
         /* Functies: list of the functions under the modelregels (gh-54) */
@@ -1493,7 +1529,7 @@
         }
 
         #functies_tabel tr + tr td {
-            border-top: 1px solid #e5e7eb;
+            border-top: 1px solid var(--hairline);
         }
 
         #functies_tabel .voorbeeld {
@@ -1615,7 +1651,7 @@
         .runbar.compact #NBox, .runbar.compact #NBoxContinue { width: 4.5em; }
         #AI_hulpje_dialog { display: block; }
         #AI_vraag { width: 100%; margin-top: 8px; font: inherit; resize: none; overflow-y: hidden;
-                    border: 1px solid #9ca3af; border-radius: 6px; background: #fff; color: var(--text);
+                    border: 1px solid var(--field-border); border-radius: 6px; background: var(--field); color: var(--text);
                     padding: 6px 10px; min-height: 36px; max-height: 14em; line-height: 1.35; }
         #AIAntwoord { background: var(--kleur-ai); padding: 10px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
         #AIresponse { width: 100%; font: inherit; resize: vertical; }
@@ -1625,6 +1661,97 @@
         .bmc-btn { display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 4px; font-size: 20px !important; height: 32px !important; padding: 2px 6px !important; margin-left: 10px; }
         .bmc-btn svg { width: 25px !important; height: 25px !important; }
         .bmc-btn-text { line-height: 1; vertical-align: middle; }
+        /* ===== Donkere modus (knop maan/zon in de titelbalk; zie thema-script in <head>) ===== */
+        #thema_knop {
+            display: inline-grid;
+            place-items: center;
+            width: 34px;
+            height: 34px;
+            min-height: 0;
+            padding: 0;
+            border-radius: 50%;
+            font-size: 1.05rem;
+            line-height: 1;
+        }
+        html[data-thema="donker"] {
+            --bg: #121418;
+            --card: #1e2228;
+            --border: #3a404a;
+            --text: #e6e8eb;
+            --muted: #a3a9b3;
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-text: #93c5fd;
+            --field: #15181d;
+            --field-border: #4b5563;
+            --button: #2a2f37;
+            --button-hover: #363c46;
+            --focus-ring: #3b82f6;
+            --subtle: #2a2f37;
+            --row-hover: #2a2f37;
+            --hairline: #343a43;
+            --tint-blue: #1e2a3d;
+            --tint-blue-2: #233a5e;
+            --tint-amber: #3b2f12;
+            --tint-amber-light: #2f2814;
+            --tint-amber-line: #a16207;
+            --amber-text: #fcd34d;
+            --tint-red: #3a1d1d;
+            --tint-red-2: #4a1f1f;
+            --red-text: #fecaca;
+            --error-line: #5b2424;
+            --step-cell: #6b5310;
+            --ok-border: #22c55e;
+            --ok-text: #86efac;
+            --zoom-bg: rgba(96, 165, 250, 0.15);
+            --read-label-bg: rgba(30, 34, 40, 0.92);
+            /* Struiklab-vakken: donkere tinten van geel, lichtblauw, groen en oranje */
+            --kleur-top: #33311b;
+            --kleur-ai: #173a46;
+            --kleur-run: #233319;
+            --kleur-tabel: #3a2a1a;
+            --kleur-ai-rand: #2f6b80;
+            color-scheme: dark;
+        }
+        html[data-thema="donker"] #rondleiding_knop,
+        html[data-thema="donker"] .tour_menu button b,
+        html[data-thema="donker"] .axis_pick::after,
+        html[data-thema="donker"] table.table tr.truncated button,
+        html[data-thema="donker"] a {
+            color: var(--primary-text);
+        }
+        html[data-thema="donker"] h1 a { color: inherit; }
+        html[data-thema="donker"] textarea {
+            background: var(--field); color: var(--text); border: 1px solid var(--field-border);
+        }
+        html[data-thema="donker"] input[type="button"] {
+            background: var(--button); color: var(--text); border: 1px solid var(--field-border); border-radius: 4px;
+        }
+        html[data-thema="donker"] input[type="button"]:hover { background: var(--button-hover); }
+        html[data-thema="donker"] #ModelUitleg { border-color: var(--kleur-ai-rand); }
+        html[data-thema="donker"] .brand img.logo { border-radius: 6px; }
+        html[data-thema="donker"] .tour_spot { box-shadow: 0 0 0 3px #60a5fa, 0 0 0 9999px rgba(0, 0, 0, 0.6); }
+        /* CodeMirror (de modelregels en startwaarden) */
+        html[data-thema="donker"] .CodeMirror { background: var(--field); color: var(--text); }
+        html[data-thema="donker"] .CodeMirror-gutters { background: var(--card); border-right-color: var(--border); }
+        html[data-thema="donker"] .CodeMirror-linenumber { color: #6b7280; }
+        html[data-thema="donker"] .CodeMirror-cursor { border-left-color: #e6e8eb; }
+        html[data-thema="donker"] .CodeMirror-selected { background: #374151; }
+        html[data-thema="donker"] .CodeMirror-focused .CodeMirror-selected,
+        html[data-thema="donker"] .CodeMirror-line::selection,
+        html[data-thema="donker"] .CodeMirror-line > span::selection,
+        html[data-thema="donker"] .CodeMirror-line > span > span::selection { background: #3b4a6b; }
+        html[data-thema="donker"] .CodeMirror-activeline-background { background: #222a36; }
+        html[data-thema="donker"] .CodeMirror-scrollbar-filler { background: var(--card); }
+        html[data-thema="donker"] div.CodeMirror span.CodeMirror-matchingbracket { color: #4ade80; }
+        html[data-thema="donker"] .cm-s-default .cm-keyword { color: #d6a4ff; }
+        html[data-thema="donker"] .cm-s-default .cm-atom { color: #8ab4ff; }
+        html[data-thema="donker"] .cm-s-default .cm-number { color: #7ee2a8; }
+        html[data-thema="donker"] .cm-s-default .cm-comment { color: #e0a96d; }
+        html[data-thema="donker"] .cm-s-default .cm-string { color: #ff9e9e; }
+        html[data-thema="donker"] .cm-s-default .cm-meta { color: #9ca3af; }
+        html[data-thema="donker"] .cm-s-default .cm-variable { color: var(--text); }
+        html[data-thema="donker"] .cm-s-default .cm-error { color: #ff6b6b; }
     </style>
     <script src="scripts/jquery-3.2.1.min.js"></script>
     <script src="scripts/jquery.flot.js"></script>
@@ -1637,6 +1764,7 @@
         <div class="brand">
             <div class="titelrij">
                 <h1><img class="logo" src="images/Logo.jpg" alt="Logo"><a id="title" href="https://github.com/tomkooij/modelleertaal">Modelleren met hulpje</a></h1>
+                <button id="thema_knop" type="button" aria-pressed="false" title="Donkere modus aan of uit" aria-label="Donkere modus">&#9790;</button>
                 <span class="bmc_plek"><script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="struiklab" data-color="#fef9c2" data-emoji="☕"  data-font="Cookie" data-text="" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#FFDD00" ></script></span>
             </div>
             <span class="powered">Powered by <a href="https://www.struiklab.nl/">StruikLab</a> &amp; <a href="https://www.tomkooij.nl/modelleertaal/index.html#model=examenvwo2005">Tom Kooij</a></span>
@@ -1855,8 +1983,8 @@
 
     <!-- jQuery is included in head section -->
     <!-- config.js included at the top of this file -->
-    <script src="modellen/models.js?v=4"></script>
-    <script src="scripts/modelleertaal-app.browser.js?v=4"></script>
+    <script src="modellen/models.js?v=5"></script>
+    <script src="scripts/modelleertaal-app.browser.js?v=5"></script>
     <script src="scripts/codemirror.js"></script>
     <script src="scripts/codemirror-mode-modelleertaal.js"></script>
 
@@ -1940,6 +2068,38 @@
                 veld.on('input keyup', pasAan);
                 $(window).on('resize', pasAan);
                 pasAan();
+            })();
+
+            // Donkere modus: knop maan/zon in de titelbalk. De keuze blijft bewaard in deze browser;
+            // zonder keuze volgt de pagina de instelling van het apparaat (ook als die verandert).
+            (function() {
+                var KEY = 'modelleertaal_thema';
+                function toon(thema) {
+                    var donker = thema === 'donker';
+                    $('#thema_knop').html(donker ? '&#9788;' : '&#9790;')
+                        .attr('aria-pressed', String(donker))
+                        .attr('title', donker ? 'Lichte modus' : 'Donkere modus');
+                }
+                function zet(thema) {
+                    m.set_theme(thema);
+                    toon(thema);
+                }
+                toon(document.documentElement.getAttribute('data-thema'));
+                $('#thema_knop').click(function() {
+                    var thema = document.documentElement.getAttribute('data-thema') === 'donker' ? 'licht' : 'donker';
+                    try { localStorage.setItem(KEY, thema); } catch (e) { }
+                    zet(thema);
+                });
+                if (window.matchMedia) {
+                    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+                    var volg = function(e) {
+                        var keuze = null;
+                        try { keuze = localStorage.getItem(KEY); } catch (err) { }
+                        if (!keuze) zet(e.matches ? 'donker' : 'licht');
+                    };
+                    if (mq.addEventListener) mq.addEventListener('change', volg);
+                    else if (mq.addListener) mq.addListener(volg);
+                }
             })();
 
             // Wissel: grafiek en hulpje op elkaars plek (blijft onthouden in deze browser)

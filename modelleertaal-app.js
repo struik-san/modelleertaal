@@ -33,13 +33,39 @@ var FileSaver = require('file-saver');
 /* version history: CHANGELOG.md */
 var version = "v6.7.1";
 
-var COLOR_PLOT = '#1d4ed8';
-var COLOR_PREVIOUS = '#c3c8d1';
-var COLOR_READ = '#d97706';   // Aflezen: the point that was clicked, its lines and the tangent
-// qualitative colour scheme that is colour-blind safe.
+// colours of the graph, for the light and the dark theme (html data-thema="donker", see index.html)
+// multi: qualitative colour schemes that are colour-blind safe.
 // https://personal.sron.nl/~pault/#sec:qualitative
-// blue, cyan, green, yellow, red, purple, grey
-var COLORS_MULTIPLOT = ['#4477aa', '#66ccee', '#228833', '#ccbb44', '#ee6677', '#aa3377', '#bbbbbb'];
+// licht: 'bright' (blue, cyan, green, yellow, red, purple, grey); donker: 'light', in the same order
+var THEMA_KLEUREN = {
+  licht: {plot: '#1d4ed8', previous: '#c3c8d1', read: '#d97706', axis: '#4b5563', border: '#9ca3af',
+          zero: '#d1d5db', point_fill: '#ffffff',
+          multi: ['#4477aa', '#66ccee', '#228833', '#ccbb44', '#ee6677', '#aa3377', '#bbbbbb']},
+  donker: {plot: '#60a5fa', previous: '#4b5563', read: '#f59e0b', axis: '#a3a9b3', border: '#4b5563',
+           zero: '#4b5563', point_fill: '#1e2228',
+           multi: ['#77aadd', '#99ddff', '#44bb99', '#eedd88', '#ee8866', '#ffaabb', '#dddddd']}
+};
+var COLOR_PLOT, COLOR_PREVIOUS, COLOR_AXIS, COLOR_BORDER, COLOR_ZERO, COLOR_POINT_FILL, COLORS_MULTIPLOT;
+var COLOR_READ;   // Aflezen: the point that was clicked, its lines and the tangent
+
+function set_theme_colors(thema) {
+  var k = THEMA_KLEUREN[thema] || THEMA_KLEUREN.licht;
+  COLOR_PLOT = k.plot;
+  COLOR_PREVIOUS = k.previous;
+  COLOR_READ = k.read;
+  COLOR_AXIS = k.axis;
+  COLOR_BORDER = k.border;
+  COLOR_ZERO = k.zero;
+  COLOR_POINT_FILL = k.point_fill;
+  COLORS_MULTIPLOT = k.multi;
+}
+
+function current_theme() {
+  if (typeof document === 'undefined' || !document.documentElement) return 'licht';
+  return document.documentElement.getAttribute('data-thema') === 'donker' ? 'donker' : 'licht';
+}
+
+set_theme_colors(current_theme());
 
 var N_MAX = 1e6;
 
@@ -2474,6 +2500,9 @@ ModelleertaalApp.prototype.download_png = function() {
   // Flot draws the lines on canvases and the text in an SVG layer: compose them.
   var self = this;
   if (!this.require_results() || !this.plot_object) return;
+  // dark theme: the image is for a worksheet or a report, so draw the graph in light colours first
+  var dark = current_theme() == 'donker';
+  if (dark) this.set_theme('licht');
   var sources = $(this.dom_graph).find('canvas, svg').toArray();
   var composed = document.createElement('canvas');
   var filename = this.file_name('.png', this.graph_name());
@@ -2498,12 +2527,22 @@ ModelleertaalApp.prototype.download_png = function() {
       ctx.fillStyle = '#111827';
       ctx.fillText(name, x + 24 * scale, y);
     });
+    if (dark) self.set_theme('donker');
     out.toBlob(function(blob) {
       FileSaver.saveAs(blob, filename);
     }, 'image/png');
   }, function() {
+    if (dark) self.set_theme('donker');
     self.show_message('error', 'Niet gelukt', 'De grafiek kon niet als plaatje worden opgeslagen.');
   });
+};
+
+
+ModelleertaalApp.prototype.set_theme = function(thema) {
+  // 'licht' or 'donker': the colours of the page (index.html) and of the graph
+  document.documentElement.setAttribute('data-thema', thema == 'donker' ? 'donker' : 'licht');
+  set_theme_colors(thema);
+  if (this.results_available()) this.do_plot();
 };
 
 
@@ -3658,8 +3697,8 @@ ModelleertaalApp.prototype.plot_graph = function(dataset, x_name, y_names, y2_na
     // the lines x = 0 and y = 0 when they are inside the graph (gh-37)
     var lines = [];
     function inside(axis) { return axis.min < 0 && axis.max > 0; }
-    if (inside(axes.yaxis)) lines.push({yaxis: {from: 0, to: 0}, color: '#4b5563', lineWidth: 1});
-    if (inside(axes.xaxis)) lines.push({xaxis: {from: 0, to: 0}, color: '#4b5563', lineWidth: 1});
+    if (inside(axes.yaxis)) lines.push({yaxis: {from: 0, to: 0}, color: COLOR_AXIS, lineWidth: 1});
+    if (inside(axes.xaxis)) lines.push({xaxis: {from: 0, to: 0}, color: COLOR_AXIS, lineWidth: 1});
     // Aflezen: from the point to both axes, as on paper
     if (self.read_xy) {
       var x = self.read_xy[0], y = self.read_xy[1];
@@ -3679,7 +3718,7 @@ ModelleertaalApp.prototype.plot_graph = function(dataset, x_name, y_names, y2_na
     size: 13,
     lineHeight: 14,
     family: "sans-serif",
-    color: "#4b5563"
+    color: COLOR_AXIS
   };
 
   $(this.dom_graph).empty().toggleClass('zoomable', this.zoom_enabled);
@@ -3723,7 +3762,8 @@ ModelleertaalApp.prototype.plot_graph = function(dataset, x_name, y_names, y2_na
       hoverable: true,
       clickable: true,
       borderWidth: 1,
-      borderColor: '#9ca3af',
+      color: COLOR_AXIS,
+      borderColor: COLOR_BORDER,
       markings: axis_lines
     },
     axisLabels: {
@@ -3779,7 +3819,7 @@ ModelleertaalApp.prototype.plot_graph = function(dataset, x_name, y_names, y2_na
                       points: {show: false}, mt_read: true, hoverable: false, clickable: false}];
       if (this.read && this.read.tangent) {
         tangent.push({data: t.line, color: COLOR_READ, lines: {show: false}, yaxis: t.axis || 1,
-                      points: {show: true, radius: 4, fill: true, fillColor: '#ffffff'},
+                      points: {show: true, radius: 4, fill: true, fillColor: COLOR_POINT_FILL},
                       mt_read: true, hoverable: false, clickable: false});
       }
       // under the point that was clicked (the last series)
@@ -3927,7 +3967,7 @@ function draw_sparkline(canvas, data, previous) {
   }
 
   // axis: y = 0
-  line([[xmin, 0], [xmax, 0]], '#d1d5db', 1);
+  line([[xmin, 0], [xmax, 0]], COLOR_ZERO, 1);
   ctx.save();
   ctx.beginPath();
   ctx.rect(0, 0, width, height);
