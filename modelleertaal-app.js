@@ -63,7 +63,7 @@ function ModelleertaalApp(params) {
 
   this.yaxis_autoscale = false;  // try to include origin (y=0) by default
   this.max_rows_in_plot = 500;
-  this.precision = 4;
+  this.precision = 3;
 
   this.dom_modelregels = "#modelregels";
   this.dom_startwaarden = "#startwaarden";
